@@ -7,7 +7,7 @@ The texts and pictures are ready in `mockup/`. Open `mockup/index.html` and `moc
 ## 1. Content
 
 - [ ] 1.1 Add `vitest` and an Nx `test` target for `portfolio`, and verify that `nx test portfolio` runs one passing test.
-- [ ] 1.2 Create `apps/portfolio/content/entries.ts` with its types, filled in English and French from `mockup/src/entries.json`. Verify that removing one French text makes the type check fail.
+- [ ] 1.2 Create `apps/portfolio/content/entries.ts` with its types, filled in English and French from `mockup/src/entries.json`. If its words differ from `content.md` or `content.fr.md`, use the content file, because Hugo corrects texts there. Verify that removing one French text makes the type check fail.
 - [ ] 1.3 Add tests on the content: every entry has a few words, one main area and at most two others, every period is valid, at most ten projects are main, every contribution names a repository, and the three highlights have different main areas. Verify that `nx test portfolio` passes, and that marking an eleventh project as main makes it fail.
 - [ ] 1.4 Add the five pictures of `mockup/img/`: ray tracer, HugoMeet, UnrealVsCodeHelper, FDF and terrain. Verify that each has a description in both languages, and that none names a real person other than Hugo.
 

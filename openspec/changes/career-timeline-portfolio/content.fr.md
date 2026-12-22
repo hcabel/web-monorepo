@@ -1,6 +1,6 @@
 # French texts
 
-The French side of `content.md`, in the same order. Areas, sources and links are the same. This is a first version, and Hugo has not read it yet. The same texts are in `mockup/src/entries.json`, as data.
+The French side of `content.md`, in the same order. Areas, sources and links are the same. This is a first version, and Hugo has not read it yet. His corrections go here. The same texts are in `mockup/src/entries.json`, as data.
 
 ## Introduction
 
