@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugo Cabel portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=League+Spartan:wght@500;600;700&display=swap">
+<style>
+:root {
+	color-scheme: light;
+	--bg: #ffffff;
+	--ink: #26262d;
+	--muted: #5b5d67;
+	--line: #e4e5ea;
+	--edge: #c3c5cd;
+	--soft: #f3f4f6;
+	--link: #17715b;
+	--focus: #17715b;
+	--cover: #373741;
+	--cover-ink: #ffffff;
+	--cover-soft: #d5d6dd;
+	--cover-job: #8fd6c0;
+	--band: rgb(76 164 141 / .15);
+	--job-bar: #474754;
+	--code-bar: #8a8c98;
+	--games: #12967c;
+	--tools: #e0672b;
+	--web: #2f6fd0;
+	--embedded: #c23a5e;
+	--linux: #8a5bd6;
+	--systems: #b98500;
+	--head: "League Spartan", "Century Gothic", "Trebuchet MS", sans-serif;
+	--text: "Lato", "Carlito", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--bg: #1f1f24;
+		--ink: #ececf0;
+		--muted: #a9abb6;
+		--line: #33343c;
+		--edge: #5a5c68;
+		--soft: #2a2a31;
+		--link: #7ccdb5;
+		--focus: #7ccdb5;
+		--cover: #2d2d35;
+		--band: rgb(124 205 181 / .13);
+		--job-bar: #c9cad3;
+		--code-bar: #858793;
+		--games: #2fb396;
+		--tools: #e8793f;
+		--web: #4f8fe8;
+		--embedded: #e0587f;
+		--linux: #9b7be8;
+		--systems: #c0901a;
+	}
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--bg: #1f1f24;
+	--ink: #ececf0;
+	--muted: #a9abb6;
+	--line: #33343c;
+	--edge: #5a5c68;
+	--soft: #2a2a31;
+	--link: #7ccdb5;
+	--focus: #7ccdb5;
+	--cover: #2d2d35;
+	--band: rgb(124 205 181 / .13);
+	--job-bar: #c9cad3;
+	--code-bar: #858793;
+	--games: #2fb396;
+	--tools: #e8793f;
+	--web: #4f8fe8;
+	--embedded: #e0587f;
+	--linux: #9b7be8;
+	--systems: #c0901a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font: 400 1rem/1.5 var(--text);
+}
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1184px; margin-inline: auto; padding-inline: 32px; }
+.sr {
+	position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+	overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Introduction */
+.cover { background: var(--cover); color: var(--cover-ink); }
+.nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 28px; padding-top: 20px; }
+.nav a { padding-block: 6px; color: var(--cover-soft); text-decoration: none; }
+.nav a:hover { color: var(--cover-ink); text-decoration: underline; }
+.nav .lang { color: var(--cover-ink); }
+.nav .short { display: none; }
+.cover a:focus-visible { outline-color: var(--cover-job); }
+.intro-row {
+	display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px;
+	align-items: end; padding-block: 28px 44px;
+}
+h1 { margin: 0; font: 700 clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem)/1 var(--head); letter-spacing: -.03em; }
+.job { margin: 4px 0 0; font: 500 1.5rem/1.3 var(--head); color: var(--cover-job); }
+.intro { margin: 20px 0 0; max-width: 34em; font-size: 1.1875rem; line-height: 1.55; color: var(--cover-soft); }
+.contact { margin: 0; padding: 0; list-style: none; }
+.contact a { display: inline-block; padding-block: 6px; color: var(--cover-ink); text-decoration-color: rgb(255 255 255 / .45); }
+
+/* Timeline: heading and area filter */
+.tl { container: tl / inline-size; padding-block: 40px 96px; }
+h2 { margin: 0; font: 700 2rem/1.15 var(--head); letter-spacing: -.02em; }
+.hint { margin: 4px 0 0; color: var(--muted); }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.filter label {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px;
+	border: 1px solid var(--edge); border-radius: 6px; cursor: pointer; font-size: .9375rem;
+}
+.filter label:hover { border-color: var(--ink); }
+.filter input:checked + label { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.filter input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+.filter .n { color: var(--muted); }
+.filter input:checked + label .n { color: inherit; opacity: .8; }
+.sw { flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+
+/* The chart */
+.chart {
+	--pad: 8px;
+	--left: var(--pad);
+	position: relative; margin-top: 20px;
+}
+.axis {
+	position: sticky; top: 0; z-index: 3; height: 36px;
+	background: var(--bg); border-bottom: 1px solid var(--edge);
+}
+.years { position: absolute; inset: 0 var(--pad) 0 var(--left); }
+.years span {
+	position: absolute; left: calc(var(--m) / var(--months) * 100%); bottom: 0; height: 100%;
+	display: flex; align-items: center; padding-left: 5px;
+	font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.closeall {
+	position: absolute; left: 0; top: 2px; height: 32px; padding: 0 10px; display: none;
+	font: inherit; font-size: .9375rem; color: var(--link); background: none; border: 0; border-radius: 6px;
+	text-decoration: underline; text-underline-offset: .18em; cursor: pointer;
+}
+.guides, .band { display: none; }
+.group { position: relative; z-index: 1; padding-top: 24px; }
+.grouphead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; min-height: 36px; padding-inline: var(--pad); }
+h3 { margin: 0; font: 600 1.25rem/1.2 var(--head); letter-spacing: -.01em; }
+.rows { margin: 4px 0 0; padding: 0; list-style: none; }
+
+.pick { display: inline-flex; margin: 0; padding: 0; border: 0; min-width: 0; }
+.pick label {
+	display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px;
+	border: 1px solid var(--edge); cursor: pointer; font-size: .9375rem;
+}
+.pick label:first-of-type { border-radius: 6px 0 0 6px; }
+.pick label:last-of-type { border-radius: 0 6px 6px 0; border-left: 0; }
+.pick input:checked + label { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pick input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; z-index: 1; }
+.count { display: none; color: var(--muted); font-size: .9375rem; }
+
+/* One entry, narrow layout: name, areas and dates, then the bar */
+summary { display: block; cursor: pointer; list-style: none; border-radius: 8px; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.line {
+	display: grid; grid-template-columns: minmax(0, 1fr) 20px; column-gap: 8px;
+	padding: 10px var(--pad) 12px;
+}
+.chev { grid-column: 2; grid-row: 1; width: 20px; height: 22px; color: var(--muted); transition: transform .16s; }
+details[open] .chev { transform: rotate(90deg); }
+.name { grid-column: 1; grid-row: 1; font-weight: 700; line-height: 1.35; }
+.role { display: block; font-weight: 400; font-size: .9375rem; }
+.meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .9375rem; color: var(--muted); }
+.areas { display: inline-flex; align-items: center; gap: 7px; }
+.track {
+	grid-column: 1 / -1; position: relative; display: block; height: 10px; margin-top: 8px; border-radius: 3px;
+	background:
+		linear-gradient(to right, var(--bg) 0 2px, transparent 2px) 0 0 / calc(100% * 12 / var(--months)) 100%,
+		var(--soft);
+}
+details[open] .track { background: linear-gradient(to right, var(--soft) 0 2px, transparent 2px) 0 0 / calc(100% * 12 / var(--months)) 100%, var(--line); }
+.bar, .link {
+	--min: 10px;
+	position: absolute; top: 50%; translate: 0 -50%;
+	left: min(calc(var(--a) / var(--months) * 100%), calc(100% - var(--min)));
+	width: max(var(--min), calc((var(--b) - var(--a)) / var(--months) * 100%));
+	height: 10px; border-radius: 5px; background: var(--c);
+}
+.link { height: 2px; border-radius: 0; opacity: .55; }
+.bar.now { border-start-end-radius: 0; border-end-end-radius: 0; }
+.bar.vague { opacity: .45; }
+.bar.fades { mask-image: linear-gradient(to right, #000 calc(100% - 12 / (var(--b) - var(--a)) * 100%), transparent); }
+.bar.oss { background: var(--bg); border: 3px solid var(--c); }
+
+details[open] { background: var(--soft); border-radius: 8px; }
+.row:has(> details[open]) { padding-block: 4px; }
+.panel { padding: 4px var(--pad) 20px; scroll-margin-top: 120px; }
+.words > * { margin: 0; max-width: 62ch; }
+.words > * + * { margin-top: 10px; }
+.facts { color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.links a { display: inline-block; padding-block: 8px; }
+code { font: .9375em/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.shot { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 14px; border-radius: 6px; border: 1px solid var(--line); }
+.more {
+	margin: 8px 0 0 var(--pad); min-height: 40px; padding: 4px 14px; font: inherit; font-size: .9375rem;
+	color: var(--ink); background: none; border: 1px solid var(--edge); border-radius: 6px; cursor: pointer;
+}
+.more:hover { border-color: var(--ink); }
+
+/* Below the timeline: highlights, open source, contact */
+.part { padding-bottom: 96px; scroll-margin-top: 24px; }
+.hls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; margin: 24px 0 0; padding: 0; list-style: none; }
+.hl .shot { max-width: none; margin: 0; }
+.hl > div { padding-top: 20px; }
+.hl h3 { font-size: 1.625rem; }
+.hl p { margin: 0; }
+.hl .meta { margin-top: 4px; }
+.hl .what { margin-top: 12px; max-width: 56ch; }
+.hl .links { margin-top: 8px; }
+.hl:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hl:first-child > div { padding-top: 0; }
+.nums { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.nums li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; }
+.nums b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ossl { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--edge); }
+.ossl li { display: grid; grid-template-columns: 276px minmax(0, 1fr) 196px; gap: 4px 40px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.ossl p { margin: 0; }
+.ossl .name, .proof span { display: block; }
+.proof span { color: var(--muted); font-size: .9375rem; }
+.end .wrap { padding-block: 64px 72px; }
+.end p { margin: 8px 0 0; color: var(--cover-soft); }
+.end .mail { margin-top: 20px; font: 600 clamp(1.5rem, .9rem + 3vw, 2.75rem)/1.2 var(--head); letter-spacing: -.02em; }
+.end .mail a { color: var(--cover-ink); text-decoration-thickness: 2px; text-decoration-color: var(--cover-job); }
+.end .contact { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 20px; }
+@media (max-width: 900px) {
+	.hl:first-child { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+	.ossl li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Main projects or all of them */
+.tl:has(#area-all:checked):has(#show-main:checked) .row.minor { display: none; }
+.tl:not(:has(#area-all:checked)) .pick { display: none; }
+.tl:not(:has(#area-all:checked)) .count { display: inline; }
+.tl:not(:has(#area-all:checked)) .more { display: none; }
+
+/* Wide layout: one line per entry, on a shared time axis */
+@container tl (min-width: 980px) {
+	.chart {
+		--pad: 12px; --c1: 276px; --c2: 196px; --gap: 16px;
+		--left: calc(var(--pad) + var(--c1) + var(--gap) + var(--c2) + var(--gap));
+	}
+	.axis { height: 40px; }
+	.closeall.on { display: block; top: 4px; }
+	.guides, .band { display: block; position: absolute; left: var(--left); right: var(--pad); top: 40px; bottom: 0; pointer-events: none; }
+	.guides {
+		background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / calc(100% * 12 / var(--months)) 100%;
+		border-right: 1px solid var(--edge);
+	}
+	.band[hidden] { display: none; }
+	.band::before {
+		content: ""; position: absolute; inset-block: 0;
+		left: min(calc(var(--s) / var(--months) * 100%), calc(100% - 12px));
+		width: max(12px, calc((var(--e) - var(--s)) / var(--months) * 100%));
+		background: var(--band);
+	}
+	.line {
+		grid-template-columns: var(--c1) var(--c2) minmax(0, 1fr); column-gap: var(--gap);
+		align-items: center; min-height: 50px; padding: 5px var(--pad); position: relative;
+	}
+	.code .line { min-height: 36px; padding-block: 4px; }
+	.chev { grid-area: auto; position: absolute; left: calc(var(--pad) - 5px); top: 50%; margin-top: -11px; }
+	.name { padding-left: 20px; line-height: 1.3; }
+	.meta { display: contents; }
+	.areas { grid-column: 2; grid-row: 1; font-size: .9375rem; color: var(--muted); line-height: 1.3; }
+	.when { grid-column: 3; grid-row: 1; font-size: .875rem; color: var(--ink); white-space: nowrap; z-index: 1; }
+	.when.after { justify-self: start; margin-left: calc(max(var(--l) / var(--months) * 100% + 12px, var(--e) / var(--months) * 100%) + 9px); }
+	.when.before { justify-self: end; margin-right: calc(max((1 - var(--s) / var(--months)) * 100%, 12px) + 9px); }
+	.when.above { align-self: start; justify-self: start; margin-left: calc(var(--s) / var(--months) * 100%); }
+	.when.above.end { justify-self: end; margin-left: 0; }
+	.line:has(.above) .track { align-self: end; }
+	.code .when { grid-column: 2; margin: 0; justify-self: start; color: var(--muted); font-size: .9375rem; }
+	.track, details[open] .track { grid-column: 3; grid-row: 1; height: 16px; margin: 0; background: none; }
+	.bar { --min: 12px; height: 12px; border-radius: 6px; }
+	.work .bar { height: 16px; border-radius: 4px; }
+	.work .bar.now { border-start-end-radius: 0; border-end-end-radius: 0; }
+	.code .bar { height: 6px; border-radius: 3px; }
+	.panel {
+		display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px;
+		padding: 4px 20px 24px calc(var(--pad) + 20px);
+	}
+	.shot { margin-top: 4px; }
+	.more { margin-left: calc(var(--pad) + 20px); }
+}
+@container tl (min-width: 620px) and (max-width: 979px) {
+	.panel { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; }
+	.panel:not(:has(.shot)) { grid-template-columns: minmax(0, 1fr); }
+	.shot { margin-top: 4px; }
+}
+@media (max-width: 640px) {
+	.wrap { padding-inline: 16px; }
+	.nav { justify-content: space-between; gap: 0 8px; padding-top: 12px; font-size: .9375rem; }
+	.nav .short { display: inline; }
+	.nav a { position: relative; }
+	.nav .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.intro-row { grid-template-columns: minmax(0, 1fr); padding-block: 24px 28px; }
+	.part { padding-bottom: 64px; }
+	.hls { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+	.end .wrap { padding-block: 40px 48px; }
+	.intro { font-size: 1.0625rem; }
+	.contact { display: flex; flex-wrap: wrap; gap: 0 24px; }
+	.contact a { padding-block: 10px; }
+	.tl { padding-block: 32px 64px; }
+	.meta { font-size: .875rem; }
+	.tl:has(#area-all:checked) .also { display: none; }
+}
+@media (pointer: coarse) {
+	.filter label, .pick label, .more { min-height: 44px; }
+	.links a, .contact a { padding-block: 10px; }
+	.nav a { padding-block: 11px; }
+	.nums a, .proof a, .mail a { padding-block: 13px; }
+	.nums { row-gap: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.band::before { transition: left .18s ease-out, width .18s ease-out; }
+	.row.fresh { animation: fresh 1.6s ease-out; }
+	@keyframes fresh { from { background: var(--band); } to { background: transparent; } }
+}
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+@media (forced-colors: active) {
+	.bar, .link, .sw { forced-color-adjust: none; }
+}
+
+/* Mockup controls, not part of the page */
+.mock { background: #ffe9a8; color: #2b2410; font-size: .9375rem; }
+.mock .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding-block: 8px; }
+.mock p { margin: 0; }
+.mock fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.mock label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.mock input { accent-color: #2b2410; width: 16px; height: 16px; margin: 0; }
+.mock :focus-visible { outline-color: #2b2410; }
+
+.tl:has(#area-games:checked) .row:not([data-areas~="games"]):not(.code .row), .tl:has(#area-games:checked) .group[data-empty~="games"] { display: none; }
+.tl:has(#area-systems:checked) .row:not([data-areas~="systems"]):not(.code .row), .tl:has(#area-systems:checked) .group[data-empty~="systems"] { display: none; }
+.tl:has(#area-tools:checked) .row:not([data-areas~="tools"]):not(.code .row), .tl:has(#area-tools:checked) .group[data-empty~="tools"] { display: none; }
+.tl:has(#area-web:checked) .row:not([data-areas~="web"]):not(.code .row), .tl:has(#area-web:checked) .group[data-empty~="web"] { display: none; }
+.tl:has(#area-embedded:checked) .row:not([data-areas~="embedded"]):not(.code .row), .tl:has(#area-embedded:checked) .group[data-empty~="embedded"] { display: none; }
+.tl:has(#area-linux:checked) .row:not([data-areas~="linux"]):not(.code .row), .tl:has(#area-linux:checked) .group[data-empty~="linux"] { display: none; }
+@container tl (max-width: 304px) { .years.n8 span:nth-child(even) { display: none; } }
+@container tl (min-width: 980px) and (max-width: 832px) { .years.n8 span:nth-child(even) { display: none; } }
+@container tl (max-width: 484px) { .years.n13 span:nth-child(even) { display: none; } }
+@container tl (min-width: 980px) and (max-width: 1022px) { .years.n13 span:nth-child(even) { display: none; } }
+</style>
+</head>
+<body>
+<aside class="mock" aria-label="Mockup controls">
+	<div class="wrap">
+		<p>Mockup of the front page</p>
+		<fieldset><legend class="sr">Which timeline</legend>
+			<label><input type="radio" name="mock" value="today" checked> Today</label>
+			<label><input type="radio" name="mock" value="later"> In 2031, with 20 sample projects added</label>
+		</fieldset>
+	</div>
+</aside>
+<header class="cover">
+	<nav class="wrap nav" aria-label="On this page">
+		<a href="#timeline">Timeline</a> <a href="#highlights">Highlights</a> <a href="#open-source">Open source</a> <a href="#contact">Contact</a>
+		<a class="lang" href="fr.html" lang="fr" hreflang="fr"><span class="full">Français</span><span class="short" aria-hidden="true">FR</span></a>
+	</nav>
+	<div class="wrap intro-row">
+		<div>
+			<h1>Hugo Cabel</h1>
+			<p class="job">Software engineer</p>
+			<p class="intro">I’ve written firmware, game tools, web apps and a voxel engine, most of it by hand. Today I spend more of my time on architecture and on leading projects. AI writes much of the code, and I decide how it should work and review it.</p>
+		</div>
+		<ul class="contact">
+			<li><a href="mailto:work@hugocabel.com">work@hugocabel.com</a></li>
+			<li><a href="https://github.com/hcabel" target="_blank" rel="noopener">GitHub</a></li>
+			<li><a href="https://www.linkedin.com/in/hugo-c-553701202/" target="_blank" rel="noopener">LinkedIn</a></li>
+		</ul>
+	</div>
+</header>
+<main class="wrap">
+	<section class="tl" id="timeline" aria-labelledby="tl-title">
+			<h2 id="tl-title">Timeline</h2>
+			<p class="hint">Open a line to read about it.</p>
+			<fieldset class="filter">
+				<legend class="sr">Show one area</legend>
+				<input class="sr" type="radio" name="area" id="area-all" value="all" checked><label for="area-all">All areas</label>
+				<input class="sr" type="radio" name="area" id="area-games" value="games"><label for="area-games"><i class="sw" style="--c:var(--games)"></i>Games &amp; graphics <span class="n">11</span></label>
+				<input class="sr" type="radio" name="area" id="area-systems" value="systems"><label for="area-systems"><i class="sw" style="--c:var(--systems)"></i>Systems <span class="n">7</span></label>
+				<input class="sr" type="radio" name="area" id="area-tools" value="tools"><label for="area-tools"><i class="sw" style="--c:var(--tools)"></i>Tools <span class="n">6</span></label>
+				<input class="sr" type="radio" name="area" id="area-web" value="web"><label for="area-web"><i class="sw" style="--c:var(--web)"></i>Web <span class="n">5</span></label>
+				<input class="sr" type="radio" name="area" id="area-embedded" value="embedded"><label for="area-embedded"><i class="sw" style="--c:var(--embedded)"></i>Embedded <span class="n">2</span></label>
+				<input class="sr" type="radio" name="area" id="area-linux" value="linux"><label for="area-linux"><i class="sw" style="--c:var(--linux)"></i>Linux <span class="n">1</span></label>
+			</fieldset>
+			<div class="chart" style="--months:96">
+				<div class="axis"><button class="closeall" type="button">Close all</button><div class="years n8" aria-hidden="true"><span style="--m:0">2019</span><span style="--m:12">2020</span><span style="--m:24">2021</span><span style="--m:36">2022</span><span style="--m:48">2023</span><span style="--m:60">2024</span><span style="--m:72">2025</span><span style="--m:84">2026</span></div></div>
+				<div class="guides"></div>
+				<div class="band" hidden></div>
+				<section class="group work" data-empty="embedded linux" aria-labelledby="g-work">
+					<div class="grouphead"><h3 id="g-work">Work and school</h3></div>
+					<ul class="rows">
+				<li class="row" data-areas="web systems" style="--s:81;--e:96;--l:81;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Aive <span class="role">Back end engineer</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Systems</span></span></span>
+								<span class="when before">Oct 2025 to now</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:81;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="aive">
+							<div class="words">
+								<p>The back end of a video platform that uses AI, written in Go. I reworked the FFmpeg pipeline that renders the videos and automated the deployments. I also lead features from design to release.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games tools" style="--s:57;--e:77;--l:57;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Mighty Games <span class="role">System programmer</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when before">Oct 2023 to May 2025</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:57;--b:77"></i></span>
+						</span></summary>
+						<div class="panel" id="mighty-games">
+							<div class="words">
+								<p>Bots that test other studios’ games, in C++ and C#. I designed a small language to describe fighting-game combos, and the code that plays them in the game. I also built a navigation system that works across different types of games.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="web games tools" style="--s:26;--e:51;--l:26;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">MADO XR <span class="role">Lead software engineer</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Games &amp; graphics, Tools</span></span></span>
+								<span class="when after">Mar 2021 to Mar 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:26;--b:51"></i></span>
+						</span></summary>
+						<div class="panel" id="mado-xr">
+							<div class="words">
+								<p>I led a platform for game streaming and virtual production. I built the WebRTC streaming, the API and two Unreal plugins, one of which talks to physical cameras. I also trained junior developers and helped with hiring.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="systems games" style="--s:0;--e:60;--l:0;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">42 Paris <span class="role">Programming school</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems<span class="also">, Games &amp; graphics</span></span></span>
+								<span class="when after">Jan 2019 to 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar fades" style="--a:0;--b:60"></i></span>
+						</span></summary>
+						<div class="panel" id="42">
+							<div class="words">
+								<p>A programming school without teachers or classes, where I learned C and systems programming by building projects. I passed its one-month entrance exam in January 2019 and started that spring. I graduated with the title of digital technology architect (<i lang="fr">Architecte en technologie du numérique</i>).</p>
+							</div>
+						</div>
+					</details>
+				</li>
+					</ul>
+				</section>
+				<section class="group projects" data-empty="" aria-labelledby="g-projects">
+					<div class="grouphead"><h3 id="g-projects">Projects</h3>
+						<fieldset class="pick"><legend class="sr">Which projects</legend>
+							<input class="sr" type="radio" name="show" id="show-main" checked><label for="show-main">Main 9</label>
+							<input class="sr" type="radio" name="show" id="show-all"><label for="show-all">All 16</label>
+						</fieldset>
+						<span class="count" role="status" data-text="{n} of {total}"></span>
+					</div>
+					<ul class="rows">
+				<li class="row" data-areas="embedded systems" style="--s:63;--e:96;--l:95;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Split keyboard <span class="role">With firmware I write in Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded<span class="also">, Systems</span></span></span>
+								<span class="when before">Apr 2024 to now, on and off</span></span>
+							<span class="track" aria-hidden="true"><i class="link" style="--a:63;--b:96"></i><i class="bar" style="--a:63;--b:66"></i><i class="bar" style="--a:70;--b:71"></i><i class="bar" style="--a:79;--b:80"></i><i class="bar" style="--a:83;--b:89"></i><i class="bar now" style="--a:95;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="keyboard">
+							<div class="words">
+								<p>In April 2024 I built a Corne, an open design with 42 keys split between two halves. A Bluetooth version followed in August 2025. Since December 2025 I’ve been writing my own firmware for it, and it isn’t finished.</p>
+              <p class="facts">In progress. The code is private.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="linux tools" style="--s:50;--e:96;--l:50;--c:var(--linux)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Linux setup <span class="role">Neovim, Hyprland and NixOS</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--linux)"></i><span>Linux<span class="also">, Tools</span></span></span>
+								<span class="when before">Mar 2023 to now</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:50;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="linux-setup">
+							<div class="words">
+								<p>I’ve kept my Neovim configuration in Git since March 2023. Hyprland followed in 2024 and NixOS in 2026, so the whole machine can now be rebuilt from one repository.</p>
+              <p class="facts">In progress.</p>
+              <p class="links"><a href="https://github.com/hcabel/nixos" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://github.com/hcabel/neovim-config" target="_blank" rel="noopener">Neovim configuration</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web" style="--s:44;--e:96;--l:86;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">hugocabel.com <span class="role">This website</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web</span></span>
+								<span class="when before">Sep 2022 to now, with a break</span></span>
+							<span class="track" aria-hidden="true"><i class="link" style="--a:44;--b:96"></i><i class="bar" style="--a:44;--b:50"></i><i class="bar now" style="--a:86;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="hugocabel-com">
+							<div class="words">
+								<p>I built it from September 2022 to February 2023 and picked it up again in March 2026. A script collects installs, stars and video views, and a small API serves them to the page.</p>
+              <p class="facts">Released.</p>
+              <p class="links"><a href="https://github.com/hcabel/web-monorepo" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games" style="--s:76;--e:92;--l:90;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Bofus <span class="role">Rebuilding Dofus in Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics</span></span>
+								<span class="when before">May 2025 to Aug 2026, on and off</span></span>
+							<span class="track" aria-hidden="true"><i class="link" style="--a:76;--b:92"></i><i class="bar" style="--a:76;--b:77"></i><i class="bar" style="--a:83;--b:84"></i><i class="bar" style="--a:90;--b:92"></i></span>
+						</span></summary>
+						<div class="panel" id="bofus">
+							<div class="words">
+								<p>I started with the game’s first area, Incarnam, to try the Bevy engine. Players connect directly to each other. It isn’t finished.</p>
+              <p class="facts">Experiment.</p>
+              <p class="links"><a href="https://github.com/hcabel/Bofus" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="embedded" style="--s:73;--e:74;--l:73;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">RMK <span class="role">Keyboard firmware in Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded</span></span>
+								<span class="when before">Feb 2025, open source</span></span>
+							<span class="track" aria-hidden="true"><i class="bar oss" style="--a:73;--b:74"></i></span>
+						</span></summary>
+						<div class="panel" id="rmk">
+							<div class="words">
+								<p>A fix for the Bluetooth serial number on ESP32 boards.</p>
+              <p class="facts">Open source contribution.</p>
+              <p class="links"><a href="https://github.com/haobogu/rmk/pull/265" target="_blank" rel="noopener">The change on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games tools" style="--s:69;--e:71;--l:69;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Bevy’s editor prototypes <span class="role">11 merged changes</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when before">Oct to Nov 2024, open source</span></span>
+							<span class="track" aria-hidden="true"><i class="bar oss" style="--a:69;--b:71"></i></span>
+						</span></summary>
+						<div class="panel" id="bevy-editor">
+							<div class="words">
+								<p>I worked on the asset browser, a scroll box, the project launcher and fixes for Linux, in the repository where an editor for the Bevy game engine is being prototyped.</p>
+              <p class="facts">Open source contribution.</p>
+              <p class="links"><a href="https://github.com/bevyengine/bevy_editor_prototypes/pulls?q=is%3Apr+is%3Amerged+author%3Ahcabel" target="_blank" rel="noopener">The 11 changes on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="systems" style="--s:67;--e:68;--l:67;--c:var(--systems)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">LibreHardwareMonitor <span class="role">Hardware monitor for Windows</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems</span></span>
+								<span class="when before">Aug 2024, open source</span></span>
+							<span class="track" aria-hidden="true"><i class="bar oss" style="--a:67;--b:68"></i></span>
+						</span></summary>
+						<div class="panel" id="librehardwaremonitor">
+							<div class="words">
+								<p>The sensor column now grows with the window, and each session can have its own log file.</p>
+              <p class="facts">Open source contribution.</p>
+              <p class="links"><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/1397" target="_blank" rel="noopener">The change on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games systems" style="--s:50;--e:61;--l:50;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">OpenVoxel <span class="role">Voxel engine in C++, then Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Systems</span></span></span>
+								<span class="when after">Mar 2023 to Jan 2024</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:50;--b:61"></i></span>
+						</span></summary>
+						<div class="panel" id="openvoxel">
+							<div class="words">
+								<p>It draws with ray tracing on the graphics card, and has its own build tool and interface library. I wrote it in C++, then started again in Rust. Neither version is finished.</p>
+              <p class="facts">Experiment.</p>
+              <p class="links"><a href="https://github.com/hcabel/OpenVoxel" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="tools" style="--s:55;--e:56;--l:55;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">std::format highlighter <span class="role">Extension for VS Code</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools</span></span>
+								<span class="when after">Aug 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:55;--b:56"></i></span>
+						</span></summary>
+						<div class="panel" id="std-format">
+							<div class="words">
+								<p>It colors the placeholders in C++ <code>std::format</code> strings.</p>
+              <p class="facts">Released.</p>
+              <p class="links"><a href="https://github.com/hcabel/std-format-placeholder-highlighter" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games" style="--s:43;--e:45;--l:43;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Multiplayer matchmaking <span class="role">Lobbies for an Unreal game</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics</span></span>
+								<span class="when after">Aug to Sep 2022</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:43;--b:45"></i></span>
+						</span></summary>
+						<div class="panel" id="matchmaking">
+							<div class="words">
+								<p>Players open a lobby, search for one and join it, through Unreal’s online sessions.</p>
+              <p class="facts">Experiment.</p>
+              <p class="links"><a href="https://github.com/hcabel/Multiplayer-matchmaking" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="tools games" style="--s:40;--e:44;--l:40;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">UnrealVsCodeHelper <span class="role">VS Code tools for Unreal Engine</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools<span class="also">, Games &amp; graphics</span></span></span>
+								<span class="when after">May to Aug 2022, still online</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:40;--b:44"></i></span>
+						</span></summary>
+						<div class="panel" id="unreal-vscode-helper">
+							<div class="words">
+								<p>Buttons to build and launch, search in the Unreal docs, and a shortcut between header and source files. It replaces launch files that had to be edited by hand.</p>
+              <p class="facts">Released, still online. 12,975 installs, 93,715 video views, 34 GitHub stars.</p>
+              <p class="links"><a href="https://marketplace.visualstudio.com/items?itemName=HugoCabel.uvch" target="_blank" rel="noopener">VS Code Marketplace</a> <a href="https://github.com/hcabel/UnrealVsCodeHelper" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://www.youtube.com/watch?v=_usDZ6osnR4" target="_blank" rel="noopener">Video</a></p>
+							</div>
+            <img class="shot" src="img/uvch.webp" width="1440" height="731" alt="VS Code with the UnrealVsCodeHelper panel on the left, C++ code in the middle and the Unreal documentation on the right" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="web" style="--s:33;--e:39;--l:33;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">HugoMeet <span class="role">Video calls in the browser</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web</span></span>
+								<span class="when after">Oct 2021 to Mar 2022, still online</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:33;--b:39"></i></span>
+						</span></summary>
+						<div class="panel" id="hugomeet">
+							<div class="words">
+								<p>The owner of a room approves who enters. I made it to learn WebRTC, because I had something similar to build, then explained it in two videos.</p>
+              <p class="facts">Experiment, still online. 1,935 video views, 11 GitHub stars.</p>
+              <p class="links"><a href="https://meet.hugocabel.com" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/hcabel/HugoMeet" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://www.youtube.com/watch?v=2oupECsHxPU" target="_blank" rel="noopener">Video</a></p>
+							</div>
+            <img class="shot" src="img/hugomeet.webp" width="1120" height="700" alt="A HugoMeet call between two people, with a third person asking to join" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web" style="--s:30;--e:31;--l:30;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Army challenge with HEC <span class="role">Public news turned into charts</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web</span></span>
+								<span class="when after">Jul 2021</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:30;--b:31"></i></span>
+						</span></summary>
+						<div class="panel" id="army-challenge">
+							<div class="words">
+								<p>A prototype for a challenge between 42, HEC and École de Guerre. It collected news from public sources and showed what stood out.</p>
+              <p class="facts">Experiment.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games systems" style="--s:20;--e:26;--l:20;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Ray tracer <span class="role">Renderer in C with 3D fractals</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Systems</span></span></span>
+								<span class="when after">Sep 2020 to Feb 2021</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:20;--b:26"></i></span>
+						</span></summary>
+						<div class="panel" id="ray-tracer">
+							<div class="words">
+								<p>It started as a 42 project. I added a second version that runs on the graphics card, the fractals and an editor to build scenes.</p>
+              <p class="facts">School project.</p>
+              <p class="links"><a href="https://github.com/hcabel/RayTracerEngine" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+            <img class="shot" src="img/raytracer.webp" width="696" height="464" alt="A scene drawn by the ray tracer: four pillars, a cone and a cube in a red room" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games" style="--s:18;--e:20;--l:18;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Infinite terrain <span class="role">Endless landscape for Unreal</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics</span></span>
+								<span class="when after">Jul to Aug 2020</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:18;--b:20"></i></span>
+						</span></summary>
+						<div class="panel" id="infinite-terrain">
+							<div class="words">
+								<p>The ground is generated around the player with an octree and marching cubes. It took about a month, and it became my first video.</p>
+              <p class="facts">Experiment. 9,398 video views.</p>
+              <p class="links"><a href="https://www.youtube.com/watch?v=MHB8Tn3zbqM" target="_blank" rel="noopener">Video</a></p>
+							</div>
+            <img class="shot" src="img/terrain.webp" width="1120" height="700" alt="A block of generated land with arches, grass and water" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games systems" style="--s:4;--e:6;--l:4;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">FDF <span class="role">Height maps drawn in 3D</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Systems</span></span></span>
+								<span class="when after">May to Jun 2019</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:4;--b:6"></i></span>
+						</span></summary>
+						<div class="panel" id="fdf">
+							<div class="words">
+								<p>My first graphics project, made in C with a classmate. You can turn the wireframe, zoom and change its colors. The rotation uses matrices, which went beyond the subject.</p>
+              <p class="facts">School project.</p>
+              <p class="links"><a href="https://github.com/hcabel/FDF" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+            <img class="shot" src="img/fdf.webp" width="840" height="596" alt="The number 42 drawn as a wireframe, seen at an angle" loading="lazy">
+						</div>
+					</details>
+				</li>
+					</ul>
+					<button class="more" type="button" hidden data-more="Show {n} more projects" data-less="Show main projects only"></button>
+				</section>
+				<section class="group code" aria-labelledby="g-code">
+					<div class="grouphead"><h3 id="g-code">How I write code</h3></div>
+					<ul class="rows">
+				<li class="row" data-areas="" style="--s:0;--e:96;--l:0;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">By hand</span>
+							<span class="meta">
+								<span class="when">From 2019</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:0;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="by-hand">
+							<div class="words">
+								<p>How I learned to program, starting with C. I still review code this way.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="" style="--s:49;--e:96;--l:49;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Autocompletion</span>
+							<span class="meta">
+								<span class="when">From Feb 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:49;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="autocompletion">
+							<div class="words">
+								<p>GitHub Copilot, which suggests the next lines while I type.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="" style="--s:86;--e:96;--l:86;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Coding agents</span>
+							<span class="meta">
+								<span class="when">From Mar 2026</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:86;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="agents">
+							<div class="words">
+								<p>First Copilot’s agent, then Claude Code since August 2026. The agent writes the code. I decide how it should work, and I review it.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="" style="--s:95;--e:96;--l:95;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">My own skills and harness</span>
+							<span class="meta">
+								<span class="when">From Dec 2026</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:95;--b:96"></i></span>
+						</span></summary>
+						<div class="panel" id="harness">
+							<div class="words">
+								<p>Instructions and checks that I write once and share between projects, so every agent follows the same rules. Each change starts with a spec, and I run two or three tasks at once.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+					</ul>
+				</section>
+			</div>
+	</section>
+	<section class="part" id="highlights" aria-labelledby="hl-title">
+		<h2 id="hl-title">Highlights</h2>
+		<ul class="hls">
+				<li class="hl">
+					<img class="shot" src="img/uvch.webp" width="1440" height="731" alt="VS Code with the UnrealVsCodeHelper panel on the left, C++ code in the middle and the Unreal documentation on the right" loading="lazy">
+					<div>
+						<h3>UnrealVsCodeHelper</h3>
+						<p class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i>Tools</span> <span>May to Aug 2022, still online</span></p>
+						<p class="what">VS Code tools for Unreal Engine: buttons to build and launch, search in the Unreal docs, and a shortcut between header and source files.</p>
+						<ul class="nums">
+							<li><b>12,975</b> <span>installs on the <a href="https://marketplace.visualstudio.com/items?itemName=HugoCabel.uvch" target="_blank" rel="noopener">VS Code Marketplace</a></span></li>
+							<li><b>93,715</b> <span>views on <a href="https://www.youtube.com/watch?v=_usDZ6osnR4" target="_blank" rel="noopener">YouTube</a></span></li>
+							<li><b>34</b> <span>stars on <a href="https://github.com/hcabel/UnrealVsCodeHelper" target="_blank" rel="noopener">GitHub</a></span></li>
+						</ul>
+					</div>
+				</li>
+				<li class="hl">
+					<img class="shot" src="img/hugomeet.webp" width="1120" height="700" alt="A HugoMeet call between two people, with a third person asking to join" loading="lazy">
+					<div>
+						<h3>HugoMeet</h3>
+						<p class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i>Web</span> <span>Oct 2021 to Mar 2022, still online</span></p>
+						<p class="what">Video calls in the browser, where the owner of a room approves who enters. I made it to learn WebRTC.</p>
+						<ul class="nums">
+							<li><b>1,935</b> <span>views on YouTube, in <a href="https://www.youtube.com/watch?v=2oupECsHxPU" target="_blank" rel="noopener">English</a> and <a href="https://www.youtube.com/watch?v=XQ5PZToo1qo" target="_blank" rel="noopener">French</a></span></li>
+							<li><b>11</b> <span>stars on <a href="https://github.com/hcabel/HugoMeet" target="_blank" rel="noopener">GitHub</a></span></li>
+						</ul>
+						<p class="links"><a href="https://meet.hugocabel.com" target="_blank" rel="noopener">Try HugoMeet</a></p>
+					</div>
+				</li>
+				<li class="hl">
+					<img class="shot" src="img/terrain.webp" width="1120" height="700" alt="A block of generated land with arches, grass and water" loading="lazy">
+					<div>
+						<h3>Infinite terrain</h3>
+						<p class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i>Games &amp; graphics</span> <span>Jul to Aug 2020</span></p>
+						<p class="what">An endless landscape for Unreal Engine. The ground is generated around the player with an octree and marching cubes.</p>
+						<ul class="nums">
+							<li><b>9,398</b> <span>views on <a href="https://www.youtube.com/watch?v=MHB8Tn3zbqM" target="_blank" rel="noopener">YouTube</a></span></li>
+						</ul>
+					</div>
+				</li>
+		</ul>
+	</section>
+	<section class="part" id="open-source" aria-labelledby="oss-title">
+		<h2 id="oss-title">Open source</h2>
+		<p class="hint">Changes merged into other people’s projects.</p>
+		<ul class="ossl">
+				<li>
+					<div><b class="name">Bevy’s editor prototypes</b><span class="role">Editor for a Rust game engine</span></div>
+					<p>The asset browser, a scroll box, the project launcher and fixes for Linux.</p>
+					<p class="proof"><a href="https://github.com/bevyengine/bevy_editor_prototypes/pulls?q=is%3Apr+is%3Amerged+author%3Ahcabel" target="_blank" rel="noopener">11 merged changes</a> <span>Oct to Nov 2024</span></p>
+				</li>
+				<li>
+					<div><b class="name">RMK</b><span class="role">Keyboard firmware in Rust</span></div>
+					<p>A fix for the Bluetooth serial number on ESP32 boards.</p>
+					<p class="proof"><a href="https://github.com/haobogu/rmk/pull/265" target="_blank" rel="noopener">1 merged change</a> <span>Feb 2025</span></p>
+				</li>
+				<li>
+					<div><b class="name">LibreHardwareMonitor</b><span class="role">Hardware monitor for Windows</span></div>
+					<p>The sensor column now grows with the window, and each session can have its own log file.</p>
+					<p class="proof"><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/1397" target="_blank" rel="noopener">1 merged change</a> <span>Aug 2024</span></p>
+				</li>
+		</ul>
+	</section>
+</main>
+<footer class="cover end" id="contact" aria-labelledby="ct-title">
+	<div class="wrap">
+		<h2 id="ct-title">Contact</h2>
+		<p>Write to me in English or in French.</p>
+		<p class="mail"><a href="mailto:work@hugocabel.com">work@hugocabel.com</a></p>
+		<ul class="contact">
+			<li><a href="https://github.com/hcabel" target="_blank" rel="noopener">GitHub</a></li>
+			<li><a href="https://www.linkedin.com/in/hugo-c-553701202/" target="_blank" rel="noopener">LinkedIn</a></li>
+			<li><a href="https://www.youtube.com/c/hugocabel" target="_blank" rel="noopener">YouTube</a></li>
+		</ul>
+	</div>
+</footer>
+<template id="later">
+			<h2 id="tl-title">Timeline</h2>
+			<p class="hint">Open a line to read about it.</p>
+			<fieldset class="filter">
+				<legend class="sr">Show one area</legend>
+				<input class="sr" type="radio" name="area" id="area-all" value="all" checked><label for="area-all">All areas</label>
+				<input class="sr" type="radio" name="area" id="area-games" value="games"><label for="area-games"><i class="sw" style="--c:var(--games)"></i>Games &amp; graphics <span class="n">15</span></label>
+				<input class="sr" type="radio" name="area" id="area-systems" value="systems"><label for="area-systems"><i class="sw" style="--c:var(--systems)"></i>Systems <span class="n">10</span></label>
+				<input class="sr" type="radio" name="area" id="area-tools" value="tools"><label for="area-tools"><i class="sw" style="--c:var(--tools)"></i>Tools <span class="n">13</span></label>
+				<input class="sr" type="radio" name="area" id="area-web" value="web"><label for="area-web"><i class="sw" style="--c:var(--web)"></i>Web <span class="n">8</span></label>
+				<input class="sr" type="radio" name="area" id="area-embedded" value="embedded"><label for="area-embedded"><i class="sw" style="--c:var(--embedded)"></i>Embedded <span class="n">5</span></label>
+				<input class="sr" type="radio" name="area" id="area-linux" value="linux"><label for="area-linux"><i class="sw" style="--c:var(--linux)"></i>Linux <span class="n">8</span></label>
+			</fieldset>
+			<div class="chart" style="--months:156">
+				<div class="axis"><button class="closeall" type="button">Close all</button><div class="years n13" aria-hidden="true"><span style="--m:0">2019</span><span style="--m:12">2020</span><span style="--m:24">2021</span><span style="--m:36">2022</span><span style="--m:48">2023</span><span style="--m:60">2024</span><span style="--m:72">2025</span><span style="--m:84">2026</span><span style="--m:96">2027</span><span style="--m:108">2028</span><span style="--m:120">2029</span><span style="--m:132">2030</span><span style="--m:144">2031</span></div></div>
+				<div class="guides"></div>
+				<div class="band" hidden></div>
+				<section class="group work" data-empty="embedded linux" aria-labelledby="g-work">
+					<div class="grouphead"><h3 id="g-work">Work and school</h3></div>
+					<ul class="rows">
+				<li class="row" data-areas="web systems" style="--s:81;--e:156;--l:81;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Aive <span class="role">Back end engineer</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Systems</span></span></span>
+								<span class="when before">Oct 2025 to now</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:81;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="aive">
+							<div class="words">
+								<p>The back end of a video platform that uses AI, written in Go. I reworked the FFmpeg pipeline that renders the videos and automated the deployments. I also lead features from design to release.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games tools" style="--s:57;--e:77;--l:57;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Mighty Games <span class="role">System programmer</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when after">Oct 2023 to May 2025</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:57;--b:77"></i></span>
+						</span></summary>
+						<div class="panel" id="mighty-games">
+							<div class="words">
+								<p>Bots that test other studios’ games, in C++ and C#. I designed a small language to describe fighting-game combos, and the code that plays them in the game. I also built a navigation system that works across different types of games.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="web games tools" style="--s:26;--e:51;--l:26;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">MADO XR <span class="role">Lead software engineer</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Games &amp; graphics, Tools</span></span></span>
+								<span class="when after">Mar 2021 to Mar 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:26;--b:51"></i></span>
+						</span></summary>
+						<div class="panel" id="mado-xr">
+							<div class="words">
+								<p>I led a platform for game streaming and virtual production. I built the WebRTC streaming, the API and two Unreal plugins, one of which talks to physical cameras. I also trained junior developers and helped with hiring.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="systems games" style="--s:0;--e:60;--l:0;--c:var(--job-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">42 Paris <span class="role">Programming school</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems<span class="also">, Games &amp; graphics</span></span></span>
+								<span class="when after">Jan 2019 to 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar fades" style="--a:0;--b:60"></i></span>
+						</span></summary>
+						<div class="panel" id="42">
+							<div class="words">
+								<p>A programming school without teachers or classes, where I learned C and systems programming by building projects. I passed its one-month entrance exam in January 2019 and started that spring. I graduated with the title of digital technology architect (<i lang="fr">Architecte en technologie du numérique</i>).</p>
+							</div>
+						</div>
+					</details>
+				</li>
+					</ul>
+				</section>
+				<section class="group projects" data-empty="" aria-labelledby="g-projects">
+					<div class="grouphead"><h3 id="g-projects">Projects</h3>
+						<fieldset class="pick"><legend class="sr">Which projects</legend>
+							<input class="sr" type="radio" name="show" id="show-main" checked><label for="show-main">Main 10</label>
+							<input class="sr" type="radio" name="show" id="show-all"><label for="show-all">All 36</label>
+						</fieldset>
+						<span class="count" role="status" data-text="{n} of {total}"></span>
+					</div>
+					<ul class="rows">
+				<li class="row" data-areas="games tools" style="--s:150;--e:156;--l:150;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 19 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when before">Jul 2031 to Dec 2031</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:150;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-19">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="embedded systems" style="--s:63;--e:156;--l:95;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Split keyboard <span class="role">With firmware I write in Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded<span class="also">, Systems</span></span></span>
+								<span class="when above">Apr 2024 to now, on and off</span></span>
+							<span class="track" aria-hidden="true"><i class="link" style="--a:63;--b:156"></i><i class="bar" style="--a:63;--b:66"></i><i class="bar" style="--a:70;--b:71"></i><i class="bar" style="--a:79;--b:80"></i><i class="bar" style="--a:83;--b:89"></i><i class="bar now" style="--a:95;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="keyboard">
+							<div class="words">
+								<p>In April 2024 I built a Corne, an open design with 42 keys split between two halves. A Bluetooth version followed in August 2025. Since December 2025 I’ve been writing my own firmware for it, and it isn’t finished.</p>
+              <p class="facts">In progress. The code is private.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="linux tools" style="--s:50;--e:156;--l:50;--c:var(--linux)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Linux setup <span class="role">Neovim, Hyprland and NixOS</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--linux)"></i><span>Linux<span class="also">, Tools</span></span></span>
+								<span class="when before">Mar 2023 to now</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:50;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="linux-setup">
+							<div class="words">
+								<p>I’ve kept my Neovim configuration in Git since March 2023. Hyprland followed in 2024 and NixOS in 2026, so the whole machine can now be rebuilt from one repository.</p>
+              <p class="facts">In progress.</p>
+              <p class="links"><a href="https://github.com/hcabel/nixos" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://github.com/hcabel/neovim-config" target="_blank" rel="noopener">Neovim configuration</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web" style="--s:44;--e:156;--l:86;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">hugocabel.com <span class="role">This website</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web</span></span>
+								<span class="when above">Sep 2022 to now, with a break</span></span>
+							<span class="track" aria-hidden="true"><i class="link" style="--a:44;--b:156"></i><i class="bar" style="--a:44;--b:50"></i><i class="bar now" style="--a:86;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="hugocabel-com">
+							<div class="words">
+								<p>I built it from September 2022 to February 2023 and picked it up again in March 2026. A script collects installs, stars and video views, and a small API serves them to the page.</p>
+              <p class="facts">Released.</p>
+              <p class="links"><a href="https://github.com/hcabel/web-monorepo" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="linux" style="--s:154;--e:155;--l:154;--c:var(--linux)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 20 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--linux)"></i><span>Linux</span></span>
+								<span class="when before">Nov 2031</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:154;--b:155"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-20">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="tools" style="--s:145;--e:152;--l:145;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 17 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools</span></span>
+								<span class="when before">Feb 2031 to Aug 2031</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:145;--b:152"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-17">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="systems" style="--s:149;--e:151;--l:149;--c:var(--systems)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 18 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems</span></span>
+								<span class="when before">Jun 2031 to Jul 2031</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:149;--b:151"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-18">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="embedded" style="--s:140;--e:143;--l:140;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 15 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded</span></span>
+								<span class="when before">Sep 2030 to Nov 2030</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:140;--b:143"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-15">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web linux" style="--s:141;--e:142;--l:141;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 16 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Linux</span></span></span>
+								<span class="when before">Oct 2030</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:141;--b:142"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-16">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="systems" style="--s:131;--e:141;--l:131;--c:var(--systems)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 12 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems</span></span>
+								<span class="when before">Dec 2029 to Sep 2030</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:131;--b:141"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-12">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="linux" style="--s:136;--e:140;--l:136;--c:var(--linux)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 14 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--linux)"></i><span>Linux</span></span>
+								<span class="when before">May 2030 to Aug 2030</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:136;--b:140"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-14">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games tools" style="--s:132;--e:133;--l:132;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 13 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when before">Jan 2030</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:132;--b:133"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-13">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web linux" style="--s:123;--e:130;--l:123;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 10 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Linux</span></span></span>
+								<span class="when before">Apr 2029 to Oct 2029</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:123;--b:130"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-10">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="tools" style="--s:127;--e:129;--l:127;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 11 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools</span></span>
+								<span class="when before">Aug 2029 to Sep 2029</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:127;--b:129"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-11">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="embedded" style="--s:122;--e:123;--l:122;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 9 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded</span></span>
+								<span class="when after">Mar 2029</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:122;--b:123"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-9">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="linux" style="--s:118;--e:121;--l:118;--c:var(--linux)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 8 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--linux)"></i><span>Linux</span></span>
+								<span class="when before">Nov 2028 to Jan 2029</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:118;--b:121"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-8">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="tools" style="--s:109;--e:119;--l:109;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 5 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools</span></span>
+								<span class="when before">Feb 2028 to Nov 2028</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:109;--b:119"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-5">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games tools" style="--s:114;--e:118;--l:114;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 7 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when before">Jul 2028 to Oct 2028</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:114;--b:118"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-7">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="systems" style="--s:113;--e:114;--l:113;--c:var(--systems)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 6 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems</span></span>
+								<span class="when after">Jun 2028</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:113;--b:114"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-6">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="embedded" style="--s:104;--e:111;--l:104;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 3 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded</span></span>
+								<span class="when before">Sep 2027 to Mar 2028</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:104;--b:111"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-3">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web linux" style="--s:105;--e:107;--l:105;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 4 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web<span class="also">, Linux</span></span></span>
+								<span class="when before">Oct 2027 to Nov 2027</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:105;--b:107"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-4">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="linux" style="--s:100;--e:101;--l:100;--c:var(--linux)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 2 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--linux)"></i><span>Linux</span></span>
+								<span class="when after">May 2027</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:100;--b:101"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-2">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games tools" style="--s:96;--e:99;--l:96;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Sample project 1 <span class="role">A few words about it</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when after">Jan 2027 to Mar 2027</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:96;--b:99"></i></span>
+						</span></summary>
+						<div class="panel" id="sample-1">
+							<div class="words">
+								<p>A made-up entry, only here to test the layout with more projects.</p>
+              <p class="facts">Sample.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games" style="--s:76;--e:92;--l:90;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Bofus <span class="role">Rebuilding Dofus in Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics</span></span>
+								<span class="when above">May 2025 to Aug 2026, on and off</span></span>
+							<span class="track" aria-hidden="true"><i class="link" style="--a:76;--b:92"></i><i class="bar" style="--a:76;--b:77"></i><i class="bar" style="--a:83;--b:84"></i><i class="bar" style="--a:90;--b:92"></i></span>
+						</span></summary>
+						<div class="panel" id="bofus">
+							<div class="words">
+								<p>I started with the game’s first area, Incarnam, to try the Bevy engine. Players connect directly to each other. It isn’t finished.</p>
+              <p class="facts">Experiment.</p>
+              <p class="links"><a href="https://github.com/hcabel/Bofus" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="embedded" style="--s:73;--e:74;--l:73;--c:var(--embedded)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">RMK <span class="role">Keyboard firmware in Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--embedded)"></i><span>Embedded</span></span>
+								<span class="when after">Feb 2025, open source</span></span>
+							<span class="track" aria-hidden="true"><i class="bar oss" style="--a:73;--b:74"></i></span>
+						</span></summary>
+						<div class="panel" id="rmk">
+							<div class="words">
+								<p>A fix for the Bluetooth serial number on ESP32 boards.</p>
+              <p class="facts">Open source contribution.</p>
+              <p class="links"><a href="https://github.com/haobogu/rmk/pull/265" target="_blank" rel="noopener">The change on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games tools" style="--s:69;--e:71;--l:69;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Bevy’s editor prototypes <span class="role">11 merged changes</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Tools</span></span></span>
+								<span class="when after">Oct to Nov 2024, open source</span></span>
+							<span class="track" aria-hidden="true"><i class="bar oss" style="--a:69;--b:71"></i></span>
+						</span></summary>
+						<div class="panel" id="bevy-editor">
+							<div class="words">
+								<p>I worked on the asset browser, a scroll box, the project launcher and fixes for Linux, in the repository where an editor for the Bevy game engine is being prototyped.</p>
+              <p class="facts">Open source contribution.</p>
+              <p class="links"><a href="https://github.com/bevyengine/bevy_editor_prototypes/pulls?q=is%3Apr+is%3Amerged+author%3Ahcabel" target="_blank" rel="noopener">The 11 changes on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="systems" style="--s:67;--e:68;--l:67;--c:var(--systems)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">LibreHardwareMonitor <span class="role">Hardware monitor for Windows</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--systems)"></i><span>Systems</span></span>
+								<span class="when after">Aug 2024, open source</span></span>
+							<span class="track" aria-hidden="true"><i class="bar oss" style="--a:67;--b:68"></i></span>
+						</span></summary>
+						<div class="panel" id="librehardwaremonitor">
+							<div class="words">
+								<p>The sensor column now grows with the window, and each session can have its own log file.</p>
+              <p class="facts">Open source contribution.</p>
+              <p class="links"><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/1397" target="_blank" rel="noopener">The change on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games systems" style="--s:50;--e:61;--l:50;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">OpenVoxel <span class="role">Voxel engine in C++, then Rust</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Systems</span></span></span>
+								<span class="when after">Mar 2023 to Jan 2024</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:50;--b:61"></i></span>
+						</span></summary>
+						<div class="panel" id="openvoxel">
+							<div class="words">
+								<p>It draws with ray tracing on the graphics card, and has its own build tool and interface library. I wrote it in C++, then started again in Rust. Neither version is finished.</p>
+              <p class="facts">Experiment.</p>
+              <p class="links"><a href="https://github.com/hcabel/OpenVoxel" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="tools" style="--s:55;--e:56;--l:55;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">std::format highlighter <span class="role">Extension for VS Code</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools</span></span>
+								<span class="when after">Aug 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:55;--b:56"></i></span>
+						</span></summary>
+						<div class="panel" id="std-format">
+							<div class="words">
+								<p>It colors the placeholders in C++ <code>std::format</code> strings.</p>
+              <p class="facts">Released.</p>
+              <p class="links"><a href="https://github.com/hcabel/std-format-placeholder-highlighter" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games" style="--s:43;--e:45;--l:43;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Multiplayer matchmaking <span class="role">Lobbies for an Unreal game</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics</span></span>
+								<span class="when after">Aug to Sep 2022</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:43;--b:45"></i></span>
+						</span></summary>
+						<div class="panel" id="matchmaking">
+							<div class="words">
+								<p>Players open a lobby, search for one and join it, through Unreal’s online sessions.</p>
+              <p class="facts">Experiment.</p>
+              <p class="links"><a href="https://github.com/hcabel/Multiplayer-matchmaking" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="tools games" style="--s:40;--e:44;--l:40;--c:var(--tools)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">UnrealVsCodeHelper <span class="role">VS Code tools for Unreal Engine</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--tools)"></i><span>Tools<span class="also">, Games &amp; graphics</span></span></span>
+								<span class="when after">May to Aug 2022, still online</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:40;--b:44"></i></span>
+						</span></summary>
+						<div class="panel" id="unreal-vscode-helper">
+							<div class="words">
+								<p>Buttons to build and launch, search in the Unreal docs, and a shortcut between header and source files. It replaces launch files that had to be edited by hand.</p>
+              <p class="facts">Released, still online. 12,975 installs, 93,715 video views, 34 GitHub stars.</p>
+              <p class="links"><a href="https://marketplace.visualstudio.com/items?itemName=HugoCabel.uvch" target="_blank" rel="noopener">VS Code Marketplace</a> <a href="https://github.com/hcabel/UnrealVsCodeHelper" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://www.youtube.com/watch?v=_usDZ6osnR4" target="_blank" rel="noopener">Video</a></p>
+							</div>
+            <img class="shot" src="img/uvch.webp" width="1440" height="731" alt="VS Code with the UnrealVsCodeHelper panel on the left, C++ code in the middle and the Unreal documentation on the right" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="web" style="--s:33;--e:39;--l:33;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">HugoMeet <span class="role">Video calls in the browser</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web</span></span>
+								<span class="when after">Oct 2021 to Mar 2022, still online</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:33;--b:39"></i></span>
+						</span></summary>
+						<div class="panel" id="hugomeet">
+							<div class="words">
+								<p>The owner of a room approves who enters. I made it to learn WebRTC, because I had something similar to build, then explained it in two videos.</p>
+              <p class="facts">Experiment, still online. 1,935 video views, 11 GitHub stars.</p>
+              <p class="links"><a href="https://meet.hugocabel.com" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/hcabel/HugoMeet" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://www.youtube.com/watch?v=2oupECsHxPU" target="_blank" rel="noopener">Video</a></p>
+							</div>
+            <img class="shot" src="img/hugomeet.webp" width="1120" height="700" alt="A HugoMeet call between two people, with a third person asking to join" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="web" style="--s:30;--e:31;--l:30;--c:var(--web)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Army challenge with HEC <span class="role">Public news turned into charts</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--web)"></i><span>Web</span></span>
+								<span class="when after">Jul 2021</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:30;--b:31"></i></span>
+						</span></summary>
+						<div class="panel" id="army-challenge">
+							<div class="words">
+								<p>A prototype for a challenge between 42, HEC and École de Guerre. It collected news from public sources and showed what stood out.</p>
+              <p class="facts">Experiment.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games systems" style="--s:20;--e:26;--l:20;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Ray tracer <span class="role">Renderer in C with 3D fractals</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Systems</span></span></span>
+								<span class="when after">Sep 2020 to Feb 2021</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:20;--b:26"></i></span>
+						</span></summary>
+						<div class="panel" id="ray-tracer">
+							<div class="words">
+								<p>It started as a 42 project. I added a second version that runs on the graphics card, the fractals and an editor to build scenes.</p>
+              <p class="facts">School project.</p>
+              <p class="links"><a href="https://github.com/hcabel/RayTracerEngine" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+            <img class="shot" src="img/raytracer.webp" width="696" height="464" alt="A scene drawn by the ray tracer: four pillars, a cone and a cube in a red room" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="games" style="--s:18;--e:20;--l:18;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Infinite terrain <span class="role">Endless landscape for Unreal</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics</span></span>
+								<span class="when after">Jul to Aug 2020</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:18;--b:20"></i></span>
+						</span></summary>
+						<div class="panel" id="infinite-terrain">
+							<div class="words">
+								<p>The ground is generated around the player with an octree and marching cubes. It took about a month, and it became my first video.</p>
+              <p class="facts">Experiment. 9,398 video views.</p>
+              <p class="links"><a href="https://www.youtube.com/watch?v=MHB8Tn3zbqM" target="_blank" rel="noopener">Video</a></p>
+							</div>
+            <img class="shot" src="img/terrain.webp" width="1120" height="700" alt="A block of generated land with arches, grass and water" loading="lazy">
+						</div>
+					</details>
+				</li>
+				<li class="row minor" data-areas="games systems" style="--s:4;--e:6;--l:4;--c:var(--games)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">FDF <span class="role">Height maps drawn in 3D</span></span>
+							<span class="meta"><span class="areas"><i class="sw" style="--c:var(--games)"></i><span>Games &amp; graphics<span class="also">, Systems</span></span></span>
+								<span class="when after">May to Jun 2019</span></span>
+							<span class="track" aria-hidden="true"><i class="bar" style="--a:4;--b:6"></i></span>
+						</span></summary>
+						<div class="panel" id="fdf">
+							<div class="words">
+								<p>My first graphics project, made in C with a classmate. You can turn the wireframe, zoom and change its colors. The rotation uses matrices, which went beyond the subject.</p>
+              <p class="facts">School project.</p>
+              <p class="links"><a href="https://github.com/hcabel/FDF" target="_blank" rel="noopener">Code on GitHub</a></p>
+							</div>
+            <img class="shot" src="img/fdf.webp" width="840" height="596" alt="The number 42 drawn as a wireframe, seen at an angle" loading="lazy">
+						</div>
+					</details>
+				</li>
+					</ul>
+					<button class="more" type="button" hidden data-more="Show {n} more projects" data-less="Show main projects only"></button>
+				</section>
+				<section class="group code" aria-labelledby="g-code">
+					<div class="grouphead"><h3 id="g-code">How I write code</h3></div>
+					<ul class="rows">
+				<li class="row" data-areas="" style="--s:0;--e:156;--l:0;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">By hand</span>
+							<span class="meta">
+								<span class="when">From 2019</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:0;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="by-hand">
+							<div class="words">
+								<p>How I learned to program, starting with C. I still review code this way.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="" style="--s:49;--e:156;--l:49;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Autocompletion</span>
+							<span class="meta">
+								<span class="when">From Feb 2023</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:49;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="autocompletion">
+							<div class="words">
+								<p>GitHub Copilot, which suggests the next lines while I type.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="" style="--s:86;--e:156;--l:86;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">Coding agents</span>
+							<span class="meta">
+								<span class="when">From Mar 2026</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:86;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="agents">
+							<div class="words">
+								<p>First Copilot’s agent, then Claude Code since August 2026. The agent writes the code. I decide how it should work, and I review it.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+				<li class="row" data-areas="" style="--s:95;--e:156;--l:95;--c:var(--code-bar)">
+					<details>
+						<summary><span class="line">
+							<svg class="chev" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l5 5-5 5"/></svg>
+							<span class="name">My own skills and harness</span>
+							<span class="meta">
+								<span class="when">From Dec 2026</span></span>
+							<span class="track" aria-hidden="true"><i class="bar now" style="--a:95;--b:156"></i></span>
+						</span></summary>
+						<div class="panel" id="harness">
+							<div class="words">
+								<p>Instructions and checks that I write once and share between projects, so every agent follows the same rules. Each change starts with a spec, and I run two or three tasks at once.</p>
+							</div>
+						</div>
+					</details>
+				</li>
+					</ul>
+				</section>
+			</div>
+</template>
+<script>
+(() => {
+	const root = document.querySelector('.tl');
+	const language = document.querySelector('.nav .lang');
+
+	function start() {
+		const chart = root.querySelector('.chart');
+		const band = chart.querySelector('.band');
+		const closeAll = chart.querySelector('.closeall');
+		const more = chart.querySelector('.more');
+		const count = chart.querySelector('.count');
+		const rows = [...chart.querySelectorAll('.row')];
+		const months = Number(chart.style.getPropertyValue('--months'));
+		const openRows = [];
+		const at = (row, key) => Number(row.style.getPropertyValue(key));
+
+		// The band carries an entry's period across every other line.
+		function showBand(row) {
+			const wide = row && at(row, '--e') - at(row, '--s') > months * 0.9;
+			if (!row || wide) { band.hidden = true; return; }
+			band.style.setProperty('--s', at(row, '--s'));
+			band.style.setProperty('--e', at(row, '--e'));
+			band.hidden = false;
+		}
+		const rest = () => showBand(chart.querySelector('summary:focus-visible')?.closest('.row') ?? openRows.at(-1));
+
+		chart.addEventListener('pointerover', (e) => {
+			if (e.pointerType !== 'mouse') return;
+			const row = e.target.closest('.row');
+			if (row) showBand(row); else rest();
+		});
+		chart.addEventListener('pointerleave', rest);
+		chart.addEventListener('focusin', (e) => {
+			const row = e.target.closest('.row');
+			if (row && e.target.matches(':focus-visible')) showBand(row);
+		});
+
+		for (const row of rows) {
+			const details = row.querySelector('details');
+			details.addEventListener('toggle', () => {
+				const i = openRows.indexOf(row);
+				if (i >= 0) openRows.splice(i, 1);
+				if (details.open) openRows.push(row);
+				closeAll.classList.toggle('on', openRows.length > 1);
+				// The other language opens on the entry opened last.
+				language.hash = openRows.at(-1)?.querySelector('.panel').id ?? '';
+				rest();
+				if (details.open) {
+					try { history.replaceState(null, '', '#' + details.querySelector('.panel').id); } catch { /* sandboxed */ }
+				}
+			});
+		}
+		closeAll.addEventListener('click', () => {
+			for (const row of [...openRows]) row.querySelector('details').open = false;
+		});
+
+		// Main projects or all of them. The button at the end repeats the choice made at the top.
+		const main = root.querySelector('#show-main');
+		const all = root.querySelector('#show-all');
+		const minor = rows.filter((r) => r.classList.contains('minor'));
+		function label() {
+			more.textContent = all.checked ? more.dataset.less : more.dataset.more.replace('{n}', minor.length);
+		}
+		function flash() {
+			for (const r of minor) { r.classList.add('fresh'); r.addEventListener('animationend', () => r.classList.remove('fresh'), { once: true }); }
+		}
+		more.hidden = minor.length === 0;
+		more.addEventListener('click', () => {
+			if (all.checked) main.checked = true; else { all.checked = true; flash(); }
+			label();
+		});
+		main.addEventListener('change', label);
+		all.addEventListener('change', () => { flash(); label(); });
+		label();
+
+		const projects = rows.filter((r) => r.closest('.projects'));
+		function tally() {
+			const area = root.querySelector('.filter input:checked').value;
+			const shown = projects.filter((r) => r.dataset.areas.split(' ').includes(area)).length;
+			count.textContent = area === 'all' ? '' : count.dataset.text.replace('{n}', shown).replace('{total}', projects.length);
+		}
+		root.querySelector('.filter').onchange = tally;
+		tally();
+	}
+
+	// A link such as #hugomeet opens that entry, even when it isn't in the first view.
+	function openFromAddress() {
+		const id = decodeURIComponent(location.hash.slice(1));
+		const panel = id && document.getElementById(id);
+		if (!panel || !panel.matches('.panel')) return;
+		const row = panel.closest('.row');
+		if (row.classList.contains('minor')) root.querySelector('#show-all').checked = true;
+		panel.closest('details').open = true;
+		row.scrollIntoView({ block: 'center' });
+	}
+
+	start();
+	openFromAddress();
+	addEventListener('hashchange', openFromAddress);
+
+	// Mockup only: swap today's timeline for the one filled with sample projects.
+	const today = root.innerHTML;
+	const later = document.getElementById('later').innerHTML;
+	document.querySelector('.mock fieldset').addEventListener('change', (e) => {
+		root.innerHTML = e.target.value === 'later' ? later : today;
+		start();
+	});
+})();
+
+</script>
+</body>
+</html>

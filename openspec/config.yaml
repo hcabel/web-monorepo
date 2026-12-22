@@ -1,0 +1,16 @@
+schema: spec-driven
+
+context: |
+  The portfolio is Hugo Cabel's public website, and this repository is public too.
+  Every text of the page exists in English and in French, and claims only what is true and can be shown.
+  For jobs, write only public facts and general descriptions: no internal project name, figure, screenshot or client name.
+  Only the entries listed in a change's content files appear on the page. Ask Hugo before adding or removing one.
+  Style: a normal, good-looking portfolio, a bit interesting but not weird. Plain sentences, no slogans, jokes or question headings.
+  AI is mentioned where the content files mention it, and nowhere else.
+
+operations:
+  apply:
+    guidance:
+      - Before the first task, read the change's content files and open the pages of its mockup folder in a browser.
+      - Follow the mockup for the look and the behavior. If it disagrees with a spec, the spec wins.
+      - Take the texts from the content files as they are. Ask Hugo before rewriting one.
