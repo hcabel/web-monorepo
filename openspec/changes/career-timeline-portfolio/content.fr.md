@@ -136,6 +136,7 @@ Line under the heading: "Mes modifications intégrées aux projets d’autres pe
 | Neovim configuration | Configuration Neovim |
 | The change on GitHub | La modification sur GitHub |
 | The 11 changes on GitHub | Les 11 modifications sur GitHub |
+| C++ version on GitHub | Version C++ sur GitHub |
 | VS Code Marketplace | VS Code Marketplace |
 | Video | Vidéo |
 | installs on the VS Code Marketplace | installations sur le VS Code Marketplace |

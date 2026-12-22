@@ -15,5 +15,3 @@ These parts are for the mockup only, and stay out of the site:
 - The `data-theme` rules of `src/style.css`. The site follows the system's light or dark setting.
 
 The public numbers are those of 22 December 2026. The site reads them from `apps/caching-api`.
-
-The link to OpenVoxel's code works once its repository is public.

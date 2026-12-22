@@ -246,7 +246,7 @@
       },
       "links": [
         [
-          { "en": "Code on GitHub", "fr": "Code sur GitHub" },
+          { "en": "C++ version on GitHub", "fr": "Version C++ sur GitHub" },
           "https://github.com/hcabel/OpenVoxel"
         ]
       ]

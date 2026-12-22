@@ -39,7 +39,7 @@ The nine main projects are in bold. They are the ones shown first.
 | Feb 2025 | RMK | Keyboard firmware in Rust | Embedded | Contribution | Public | Merged change |
 | Oct to Nov 2024 | **Bevy's editor prototypes** | 11 merged changes | Games & graphics, Tools | Contribution | Public | Merged from 21 Oct to 5 Nov 2024 |
 | Aug 2024 | LibreHardwareMonitor | Hardware monitor for Windows | Systems | Contribution | Public | Merged 6 Aug 2024 |
-| Mar 2023 to Jan 2024 | **OpenVoxel** | Voxel engine in C++, then Rust | Games & graphics, Systems | Experiment | Public before the release | Git: C++ Mar to Sep 2023, Rust Nov 2023 to Jan 2024 |
+| Mar 2023 to Jan 2024 | **OpenVoxel** | Voxel engine in C++, then Rust | Games & graphics, Systems | Experiment | Public, C++ version | Git: C++ Mar to Sep 2023, Rust Nov 2023 to Jan 2024 |
 | Aug 2023 | `std::format` highlighter | Extension for VS Code | Tools | Released | Public | Git |
 | Aug to Sep 2022 | Multiplayer matchmaking | Lobbies for an Unreal game | Games & graphics | Experiment | Public | Git |
 | May to Aug 2022, still online | **UnrealVsCodeHelper** | VS Code tools for Unreal Engine | Tools, Games & graphics | Released | Public | Git: 109 of its 113 commits are from these months |

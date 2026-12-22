@@ -132,7 +132,7 @@ They are plain lines, because a picture would give a one-line fix too much weigh
 - **The list gets longer every year.** → The first view is capped, the filter shortens the rest, and the years stay in view. The mockup was tested with 44 projects over 15 years.
 - **The axis gets denser every year.** → On a 1280 px wide screen a year takes 74 px today and 46 px in 2031. Year labels are left out before they touch. If the axis passes 20 years, the oldest years can share one step.
 - **The first view hides seven projects.** → The heading shows both counts, and the end of the list says how many more there are.
-- **The highlights are all from 2020 to 2022.** → They are the only personal projects with public numbers today. OpenVoxel becomes public before the release, and can replace one of them once it has numbers of its own.
+- **The highlights are all from 2020 to 2022.** → They are the only personal projects with public numbers today. OpenVoxel is public now, and can replace one of them once it has numbers of its own.
 - **The AI lines could take over the page.** → They come last, are the thinnest and have no areas.
 - **A hash gives every entry the same link preview.** → Accepted, see above.
 - **Removing the 3D scenes loses work.** → It stays in Git history, and a render of the terrain model becomes its picture.
@@ -147,6 +147,6 @@ They are plain lines, because a picture would give a one-line fix too much weigh
 
 Only Hugo can answer these. They change the content file, not the approach:
 
-- Which license OpenVoxel gets, and whether its Rust version, which has its own repository, becomes public too. If it does, the details link to both.
+- Whether the Rust version of OpenVoxel, which has its own private repository, becomes public too. If it does, the details link to both.
 - Whether the French texts sound like him.
 - Whether the code of the infinite terrain goes online. Until then its details have no link to code.

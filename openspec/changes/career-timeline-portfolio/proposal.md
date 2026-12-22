@@ -45,7 +45,7 @@ Confirmed by Hugo on 22 December 2026.
 | --- | --- |
 | Project gallery | The timeline and its area filter are the gallery, for the first version |
 | Highlighted projects | UnrealVsCodeHelper, HugoMeet and the infinite terrain, the three with public numbers |
-| OpenVoxel | It becomes public before the release, and its details link to the code |
+| OpenVoxel | Its C++ version is public, and its details link to it |
 | Private code | The keyboard firmware stays private. The keyboard appears, with "The code is private" in its details |
 | School projects | The ray tracer and FDF, which both went beyond the 42 subject |
 | Job title | "Software engineer", and "Ingénieur logiciel" in French |

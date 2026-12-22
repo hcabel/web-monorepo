@@ -42,7 +42,6 @@ The texts and pictures are ready in `mockup/`. Open `mockup/index.html` and `moc
 - [ ] 6.1 Move the new page to `/[locale]/landing` and add the redirects of the old project pages. Verify the six old addresses, the four external redirects and the hidden page.
 - [ ] 6.2 Remove the 3D code and assets, `three`, `@types/three`, `stats.js` and the GitHub contributions request. Verify that `nx build portfolio` and `nx build hugomeet` pass without `NX_GITHUB_TOKEN`.
 - [ ] 6.3 Update `apps/portfolio/README.md` with how to add an entry. Verify by adding and removing a test entry with only the README.
-- [ ] 6.4 Once Hugo has made OpenVoxel public, verify without being signed in that its link opens and that the repository has a license. Until then, its details say "The code is private".
 
 ## 7. Whole-page check
 
