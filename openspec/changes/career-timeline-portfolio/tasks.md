@@ -6,24 +6,24 @@ The texts and pictures are ready in `mockup/`. Open `mockup/index.html` and `moc
 
 ## 1. Content
 
-- [ ] 1.1 Add `vitest` and an Nx `test` target for `portfolio`, and verify that `nx test portfolio` runs one passing test.
-- [ ] 1.2 Create `apps/portfolio/content/entries.ts` with its types, filled in English and French from `mockup/src/entries.json`. If its words differ from `content.md` or `content.fr.md`, use the content file, because Hugo corrects texts there. Verify that removing one French text makes the type check fail.
-- [ ] 1.3 Add tests on the content: every entry has a few words, one main area and at most two others, every period is valid, at most ten projects are main, every contribution names a repository, and the three highlights have different main areas. Verify that `nx test portfolio` passes, and that marking an eleventh project as main makes it fail.
-- [ ] 1.4 Add the five pictures of `mockup/img/`: ray tracer, HugoMeet, UnrealVsCodeHelper, FDF and terrain. Verify that each has a description in both languages, and that none names a real person other than Hugo.
+- [x] 1.1 Add `vitest` and an Nx `test` target for `portfolio`, and verify that `nx test portfolio` runs one passing test.
+- [x] 1.2 Create `apps/portfolio/content/entries.ts` with its types, filled in English and French from `mockup/src/entries.json`. If its words differ from `content.md` or `content.fr.md`, use the content file, because Hugo corrects texts there. Verify that removing one French text makes the type check fail.
+- [x] 1.3 Add tests on the content: every entry has a few words, one main area and at most two others, every period is valid, at most ten projects are main, every contribution names a repository, and the three highlights have different main areas. Verify that `nx test portfolio` passes, and that marking an eleventh project as main makes it fail.
+- [x] 1.4 Add the five pictures of `mockup/img/`: ray tracer, HugoMeet, UnrealVsCodeHelper, FDF and terrain. Verify that each has a description in both languages, and that none names a real person other than Hugo.
 
 ## 2. Timeline
 
-- [ ] 2.1 Write the functions that place periods on the axis, sort the entries and choose the side of the dates. Verify with tests on an ongoing entry, an entry with several periods, a year without a month, a two-day contribution and a bar that leaves no room on either side.
-- [ ] 2.2 Set the colors, the dark theme and the two fonts, then render the three groups as HTML on a hidden route, following the mockup. Verify with scripts disabled that every line can be opened and read.
-- [ ] 2.3 Add the first view, the choice between main and all projects, and the area filter, in HTML and CSS only. Verify the counts, that a filter also finds projects outside the first view, and that a group without a match disappears.
-- [ ] 2.4 Add the narrow layout and the years that stay in view. Verify at 320, 375 and 768 px that nothing scrolls sideways.
-- [ ] 2.5 Add the shaded period, "Close all" and the button at the end of the list. Verify with the mouse, the keyboard and a touch screen.
-- [ ] 2.6 Set the visible outline and the names read by screen readers. Verify by going through the whole timeline with Tab and Enter.
-- [ ] 2.7 Add a test page filled with sample entries: 40 projects and 15 years. Verify with an automated check, in both languages and from 320 to 1920 px, that no text overlaps another text or a bar, or leaves the axis.
+- [x] 2.1 Write the functions that place periods on the axis, sort the entries and choose the side of the dates. Verify with tests on an ongoing entry, an entry with several periods, a year without a month, a two-day contribution and a bar that leaves no room on either side.
+- [x] 2.2 Set the colors, the dark theme and the two fonts, then render the three groups as HTML on a hidden route, following the mockup. Verify with scripts disabled that every line can be opened and read.
+- [x] 2.3 Add the first view, the choice between main and all projects, and the area filter, in HTML and CSS only. Verify the counts, that a filter also finds projects outside the first view, and that a group without a match disappears.
+- [x] 2.4 Add the narrow layout and the years that stay in view. Verify at 320, 375 and 768 px that nothing scrolls sideways.
+- [x] 2.5 Add the shaded period, "Close all" and the button at the end of the list. Verify with the mouse, the keyboard and a touch screen.
+- [x] 2.6 Set the visible outline and the names read by screen readers. Verify by going through the whole timeline with Tab and Enter.
+- [x] 2.7 Add a test page filled with sample entries: 40 projects and 15 years. Verify with an automated check, in both languages and from 320 to 1920 px, that no text overlaps another text or a bar, or leaves the axis.
 
 ## 3. Details
 
-- [ ] 3.1 Render the details of every entry under its line, with its address. Verify that opening a hash opens its entry, that it also works for a project outside the first view, and that an unknown hash opens nothing.
+- [x] 3.1 Render the details of every entry under its line, with its address. Verify that opening a hash opens its entry, that it also works for a project outside the first view, and that an unknown hash opens nothing.
 - [ ] 3.2 Show the status, the links, the picture and "The code is private". Verify one entry of each status, and that no private repository is linked.
 
 ## 4. Highlights and stats

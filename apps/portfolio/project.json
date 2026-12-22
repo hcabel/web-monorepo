@@ -58,6 +58,23 @@
         ]
       }
     },
+    "check-layout": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node apps/portfolio/tools/check-layout.mjs {args.site}",
+        "site": "http://localhost:4200"
+      }
+    },
+    "test": {
+      "executor": "@nx/vitest:test",
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
+      "options": {
+        "configFile": "apps/portfolio/vite.config.mts",
+        "reportsDirectory": "../../coverage/apps/portfolio"
+      }
+    },
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {

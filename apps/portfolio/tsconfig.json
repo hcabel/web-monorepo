@@ -29,6 +29,12 @@
       "Components/*": [
         "apps/portfolio/components/*"
       ],
+      "Content/*": [
+        "apps/portfolio/content/*"
+      ],
+      "Lib/*": [
+        "apps/portfolio/lib/*"
+      ],
       "3D/*": [
         "apps/portfolio/3D/*"
       ],
