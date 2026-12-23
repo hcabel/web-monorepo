@@ -12,8 +12,15 @@ import { Locale, say } from "../../lib/text";
 /** Anything that gets a line of the timeline. */
 export type Entry = Work | Project | CodeWay;
 
-export const roleOf = (entry: Entry): Text | undefined =>
-	"role" in entry ? entry.role : undefined;
+/*
+ * A contribution says what the project is, not what was done to it: "Editor for
+ * a Rust game engine" rather than "11 merged changes". The merge count is the
+ * proof below the wall, and the two should not swap places.
+ */
+export const roleOf = (entry: Entry): Text | undefined => {
+	const about = "contribution" in entry ? entry.contribution?.about : undefined;
+	return about ?? ("role" in entry ? entry.role : undefined);
+};
 
 export const areasOf = (entry: Entry): Area[] =>
 	"areas" in entry ? entry.areas : [];
@@ -33,6 +40,16 @@ export function whenOf(entry: Entry, locale: Locale): string {
 	}
 	if (isContribution(entry)) marks.push(say(ui.openSourceMark, locale));
 	return [say(entry.when, locale), ...marks].join(", ");
+}
+
+/** The three strings a line writes, resolved once for the layout and the drawing. */
+export function textsOf(entry: Entry, locale: Locale) {
+	const role = roleOf(entry);
+	return {
+		name: say(entry.name, locale),
+		role: role ? say(role, locale) : "",
+		when: whenOf(entry, locale),
+	};
 }
 
 /** The status as the details write it. */

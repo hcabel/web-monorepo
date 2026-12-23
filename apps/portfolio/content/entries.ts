@@ -44,6 +44,31 @@ export interface Picture {
 	height: number;
 }
 
+/**
+ * A model of `public/3dScenes/` that the details can show running, with the
+ * picture above as its poster. The scene is comfort: it loads only when the
+ * entry is opened, only where WebGL works, and never carries a fact the
+ * picture and the words do not already carry.
+ */
+export interface SceneModel {
+	/** A file of `public/3dScenes/`. */
+	file: string;
+	/**
+	 * The atlas of `public/3dScenes/` that colours it. These models carry no
+	 * material of their own: one unlit texture is laid over every mesh, which is
+	 * how they were built and why they need no lights.
+	 */
+	texture: string;
+	/**
+	 * How far the camera pulls back, counted in radiuses of the model, so the
+	 * framing does not depend on the size the model was exported at. 1 fills the
+	 * frame.
+	 */
+	zoom?: number;
+	/** How high the camera sits, as a share of that distance. */
+	height?: number;
+}
+
 /** One cached number of `apps/caching-api`, named as its `stats.json` writes it. */
 export interface StatSource {
 	project: string;
@@ -96,6 +121,15 @@ export interface Work {
 	when: Text;
 	/** At most three sentences, public facts and general descriptions only. */
 	text: Text;
+	/** School rather than a job, so it gets its own line of the wall. */
+	school?: true;
+	/**
+	 * The opening stretch of the job that was an internship. It is drawn on the
+	 * same bar, hatched rather than solid, so one job stays one bar.
+	 */
+	internship?: Period;
+	/** That stretch in words, written by hand like every other period. */
+	internshipWhen?: Text;
 }
 
 export interface Project {
@@ -107,6 +141,12 @@ export interface Project {
 	areas: [Area, ...Area[]];
 	/** Shown in the first view. Ten at most, which a content test enforces. */
 	main?: true;
+	/**
+	 * Something kept rather than built. Drawn as a thin rule, because a bar is
+	 * as long as a thing has existed, and a setup that has simply gone on for
+	 * three years would otherwise outweigh every project on the wall.
+	 */
+	quiet?: true;
 	periods: Period[];
 	/** The period in words, without the "still online" and "open source" marks. */
 	when: Text;
@@ -118,6 +158,10 @@ export interface Project {
 	text: Text;
 	links?: Link[];
 	pic?: Picture;
+	/** A model the details can show running, once the entry is opened. */
+	scene?: SceneModel;
+	/** No picture exists yet, so the details keep a frame that says so. */
+	picToCome?: true;
 	stats?: Stat[];
 	highlight?: Highlight;
 	contribution?: Contribution;
@@ -159,10 +203,17 @@ export const statusNames: Record<Status, Text> = {
 /** The words of the interface. `{n}` and `{total}` are filled in where they appear. */
 export const ui = {
 	job: { en: "Software engineer", fr: "Ingénieur logiciel" },
+	/*
+	 * How the code gets written is a dated line of the wall, under "how I write
+	 * code", where it can be read against the eight years around it. Saying it
+	 * here as well would make it the loudest fact on the page, which is not what
+	 * the wall says about it.
+	 */
 	intro: {
-		en: "I’ve written firmware, game tools, web apps and a voxel engine, most of it by hand. Today I spend more of my time on architecture and on leading projects. AI writes much of the code, and I decide how it should work and review it.",
-		fr: "J’ai écrit des firmwares, des outils pour le jeu vidéo, des applications web et un moteur voxel, en grande partie à la main. Aujourd’hui, je passe plus de temps sur l’architecture et sur les projets que je mène. L’IA écrit une bonne partie du code. Je décide comment il doit fonctionner, et je le relis.",
+		en: "I’ve written firmware, game tools, web apps and a voxel engine, most of it by hand. Today I spend more of my time on architecture and on leading projects.",
+		fr: "J’ai écrit des firmwares, des outils pour le jeu vidéo, des applications web et un moteur voxel, en grande partie à la main. Aujourd’hui, je passe plus de temps sur l’architecture et sur les projets que je mène.",
 	},
+	skip: { en: "Skip to the timeline", fr: "Aller au parcours" },
 	menu: { en: "On this page", fr: "Sur cette page" },
 	timeline: { en: "Timeline", fr: "Parcours" },
 	timelineHint: {
@@ -172,7 +223,11 @@ export const ui = {
 	pickArea: { en: "Show one area", fr: "Afficher un seul domaine" },
 	allAreas: { en: "All areas", fr: "Tous les domaines" },
 	closeAll: { en: "Close all", fr: "Tout fermer" },
-	work: { en: "Work and school", fr: "Travail et école" },
+	/* Work and school are two lines of the wall, so each one names itself. */
+	work: { en: "Work", fr: "Travail" },
+	school: { en: "School", fr: "École" },
+	/** The opening stretch of MADO XR, drawn hatched on the same bar. */
+	internship: { en: "Internship", fr: "Stage" },
 	projects: { en: "Projects", fr: "Projets" },
 	pickProjects: { en: "Which projects", fr: "Quels projets" },
 	main: { en: "Main {n}", fr: "Principaux {n}" },
@@ -202,7 +257,37 @@ export const ui = {
 		en: "Write to me in English or in French.",
 		fr: "Écrivez-moi en français ou en anglais.",
 	},
+	/* The wall */
+	years: { en: "years writing software", fr: "ans à écrire du code" },
+	axisLabel: { en: "Everything, dated", fr: "Tout, daté" },
+	entries: { en: "{n} entries", fr: "{n} entrées" },
+	/* The three marks a bar can carry, written out beside the wall. */
+	markMerged: {
+		en: "Merged into another project",
+		fr: "Intégré à un autre projet",
+	},
+	markUnsure: { en: "Months not recorded", fr: "Mois non notés" },
+	/* What the details can show */
+	see3d: { en: "See it in 3D", fr: "Voir en 3D" },
+	seePicture: { en: "Show the picture", fr: "Afficher l’image" },
+	loading3d: { en: "Loading the model…", fr: "Chargement du modèle…" },
+	no3d: {
+		en: "The model could not be shown here. The picture says the same thing.",
+		fr: "Le modèle n’a pas pu s’afficher ici. L’image dit la même chose.",
+	},
+	picToCome: {
+		en: "A picture of this one is still to come.",
+		fr: "Une image de ce projet reste à faire.",
+	},
 } satisfies Record<string, Text>;
+
+/** Where to write to Hugo, and the three places his work is public. */
+export const contactLinks: Link[] = [
+	{ label: "work@hugocabel.com", url: "mailto:work@hugocabel.com" },
+	{ label: "GitHub", url: "https://github.com/hcabel" },
+	{ label: "LinkedIn", url: "https://www.linkedin.com/in/hugo-c-553701202/" },
+	{ label: "YouTube", url: "https://www.youtube.com/c/hugocabel" },
+];
 
 export const work: Work[] = [
 	{
@@ -235,6 +320,8 @@ export const work: Work[] = [
 		role: "Lead software engineer",
 		areas: ["web", "games", "tools"],
 		periods: [["2021-03", "2023-03"]],
+		internship: ["2021-03", "2021-08"],
+		internshipWhen: { en: "Mar to Aug 2021", fr: "Mars à août 2021" },
 		when: { en: "Mar 2021 to Mar 2023", fr: "Mars 2021 à mars 2023" },
 		text: {
 			en: "I led a platform for game streaming and virtual production. I built the WebRTC streaming, the API and two Unreal plugins, one of which talks to physical cameras. I also trained junior developers and helped with hiring.",
@@ -245,6 +332,7 @@ export const work: Work[] = [
 		id: "42",
 		name: "42 Paris",
 		role: { en: "Programming school", fr: "École de programmation" },
+		school: true,
 		areas: ["systems", "games"],
 		periods: [["2019-01", "2023"]],
 		when: { en: "Jan 2019 to 2023", fr: "Janv. 2019 à 2023" },
@@ -265,6 +353,7 @@ export const projects: Project[] = [
 		},
 		areas: ["embedded", "systems"],
 		main: true,
+		quiet: true,
 		periods: [
 			["2024-04", "2024-06"],
 			["2024-11", "2024-11"],
@@ -289,6 +378,7 @@ export const projects: Project[] = [
 		role: { en: "Neovim, Hyprland and NixOS", fr: "Neovim, Hyprland et NixOS" },
 		areas: ["linux", "tools"],
 		main: true,
+		quiet: true,
 		periods: [["2023-03", null]],
 		when: { en: "Mar 2023 to now", fr: "Depuis mars 2023" },
 		status: "in-progress",
@@ -470,6 +560,7 @@ export const projects: Project[] = [
 				url: "https://github.com/hcabel/OpenVoxel",
 			},
 		],
+		picToCome: true,
 	},
 	{
 		id: "std-format",
@@ -524,14 +615,25 @@ export const projects: Project[] = [
 				url: "https://www.youtube.com/watch?v=_usDZ6osnR4",
 			},
 		],
+		/*
+		 * Cropped to the extension itself. The whole two-window screenshot it was
+		 * taken from is `uvch-full.webp`, in which nothing was readable at the size
+		 * the page shows a picture.
+		 */
 		pic: {
 			file: "uvch.webp",
 			alt: {
-				en: "VS Code with the UnrealVsCodeHelper panel on the left, C++ code in the middle and the Unreal documentation on the right",
-				fr: "VS Code avec le panneau d’UnrealVsCodeHelper à gauche, du code C++ au milieu et la documentation d’Unreal à droite",
+				en: "The UnrealVsCodeHelper panel in VS Code, with its build and launch buttons above a list of Unreal documentation pages, beside the C++ file it was opened from",
+				fr: "Le panneau d’UnrealVsCodeHelper dans VS Code, avec ses boutons de compilation et de lancement au-dessus d’une liste de pages de la documentation d’Unreal, à côté du fichier C++ depuis lequel il a été ouvert",
 			},
-			width: 1440,
-			height: 731,
+			width: 742,
+			height: 730,
+		},
+		scene: {
+			file: "uvch_scene.glb",
+			texture: "T_Uvch.webp",
+			zoom: 1.0,
+			height: 0.2,
 		},
 		stats: [
 			{
@@ -646,6 +748,12 @@ export const projects: Project[] = [
 			width: 1120,
 			height: 700,
 		},
+		scene: {
+			file: "hugomeet_scene.glb",
+			texture: "T_HugoMeet.webp",
+			zoom: 1.0,
+			height: 0.18,
+		},
 		stats: [
 			{
 				sources: [
@@ -759,6 +867,12 @@ export const projects: Project[] = [
 			},
 			width: 1120,
 			height: 700,
+		},
+		scene: {
+			file: "procedural_terrain_scene.glb",
+			texture: "T_ProceduralTerrain.webp",
+			zoom: 1.3,
+			height: 0.22,
 		},
 		stats: [
 			{

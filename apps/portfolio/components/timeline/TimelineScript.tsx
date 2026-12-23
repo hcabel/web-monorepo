@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * What the timeline gains once scripts run. Everything here is comfort: the
- * lines open, the filter and the choice of projects all work without it.
+ * What the wall gains once scripts run. Everything here is comfort: the lines
+ * open, the filter and the choice of projects all work without it.
  *
  * It works on the rendered page rather than through React state, so the
  * server's HTML stays the one source of what the page says.
@@ -17,41 +17,41 @@ export function TimelineScript(): null {
 		const closeAll = chart?.querySelector<HTMLButtonElement>(".closeall");
 		if (!root || !chart || !band || !closeAll) return;
 
-		const rows = Array.from(chart.querySelectorAll<HTMLElement>(".row"));
+		// A line is either a project on its own row or one entry of a shared lane.
+		const lines = Array.from(chart.querySelectorAll<HTMLElement>(".row, .seg"));
 		const months = Number(chart.style.getPropertyValue("--months"));
-		const openRows: HTMLElement[] = [];
-		const at = (row: HTMLElement, key: string) =>
-			Number(row.style.getPropertyValue(key));
+		const open: HTMLElement[] = [];
+		const at = (line: HTMLElement, key: string) =>
+			Number(line.style.getPropertyValue(key));
 
 		// The band carries the months of one entry across every other line.
-		function showBand(row: HTMLElement | null | undefined) {
-			const wholeAxis =
-				row && at(row, "--e") - at(row, "--s") > months * 0.9;
-			if (!row || wholeAxis) {
+		function showBand(line: HTMLElement | null | undefined) {
+			const wholeAxis = line && at(line, "--e") - at(line, "--s") > months * 0.9;
+			if (!line || wholeAxis) {
 				band.hidden = true;
 				return;
 			}
-			band.style.setProperty("--s", String(at(row, "--s")));
-			band.style.setProperty("--e", String(at(row, "--e")));
+			band.style.setProperty("--s", String(at(line, "--s")));
+			band.style.setProperty("--e", String(at(line, "--e")));
 			band.hidden = false;
 		}
 		const rest = () =>
 			showBand(
 				chart
 					.querySelector<HTMLElement>("summary:focus-visible")
-					?.closest<HTMLElement>(".row") ?? openRows.at(-1)
+					?.closest<HTMLElement>(".row, .seg") ?? open.at(-1)
 			);
 
 		const onOver = (event: PointerEvent) => {
 			if (event.pointerType !== "mouse") return;
-			const row = (event.target as Element).closest<HTMLElement>(".row");
-			if (row) showBand(row);
+			const line = (event.target as Element).closest<HTMLElement>(".row, .seg");
+			if (line) showBand(line);
 			else rest();
 		};
 		const onFocus = (event: FocusEvent) => {
 			const target = event.target as Element;
-			const row = target.closest<HTMLElement>(".row");
-			if (row && target.matches(":focus-visible")) showBand(row);
+			const line = target.closest<HTMLElement>(".row, .seg");
+			if (line && target.matches(":focus-visible")) showBand(line);
 		};
 		chart.addEventListener("pointerover", onOver);
 		chart.addEventListener("pointerleave", rest);
@@ -59,11 +59,11 @@ export function TimelineScript(): null {
 
 		const showAll = root.querySelector<HTMLInputElement>("#show-all");
 
-		const onToggle = (row: HTMLElement, details: HTMLDetailsElement) => () => {
-			const i = openRows.indexOf(row);
-			if (i >= 0) openRows.splice(i, 1);
-			if (details.open) openRows.push(row);
-			closeAll.classList.toggle("on", openRows.length > 1);
+		const onToggle = (line: HTMLElement, details: HTMLDetailsElement) => () => {
+			const i = open.indexOf(line);
+			if (i >= 0) open.splice(i, 1);
+			if (details.open) open.push(line);
+			closeAll.classList.toggle("on", open.length > 1);
 			rest();
 			// The address follows the line opened last, so it can be shared.
 			if (details.open) {
@@ -77,16 +77,19 @@ export function TimelineScript(): null {
 				}
 			}
 		};
-		const toggles = rows.map((row) => {
-			const details = row.querySelector("details");
-			const listener = onToggle(row, details);
+		const toggles = lines.map((line) => {
+			const details =
+				line instanceof HTMLDetailsElement ? line : line.querySelector("details");
+			const listener = onToggle(line, details);
 			details.addEventListener("toggle", listener);
 			return { details, listener };
 		});
 
 		const onCloseAll = () => {
-			for (const row of [...openRows]) {
-				row.querySelector("details").open = false;
+			for (const line of [...open]) {
+				const details =
+					line instanceof HTMLDetailsElement ? line : line.querySelector("details");
+				details.open = false;
 			}
 		};
 		closeAll.addEventListener("click", onCloseAll);
@@ -97,36 +100,45 @@ export function TimelineScript(): null {
 			const id = decodeURIComponent(location.hash.slice(1));
 			const panel = id && document.getElementById(id);
 			if (!panel || !panel.matches(".panel")) return;
-			const row = panel.closest<HTMLElement>(".row");
-			if (row.classList.contains("minor") && showAll) showAll.checked = true;
+			const line = panel.closest<HTMLElement>(".row, .seg");
+			if (line.classList.contains("minor") && showAll) showAll.checked = true;
 			panel.closest("details").open = true;
-			row.scrollIntoView({ block: "center" });
+			line.scrollIntoView({ block: "center" });
 		};
 		openFromAddress();
 		addEventListener("hashchange", openFromAddress);
 
+		// The other language opens on the same entry.
+		const lang = document.querySelector<HTMLAnchorElement>(".nav .lang");
+		const base = lang?.getAttribute("href") ?? "";
+		const keepEntry = () => {
+			if (lang) lang.href = base + location.hash;
+		};
+		keepEntry();
+		addEventListener("hashchange", keepEntry);
+
 		// The projects that the first view leaves out light up once they appear.
-		const all = showAll;
-		const minor = rows.filter((row) => row.classList.contains("minor"));
+		const minor = lines.filter((line) => line.classList.contains("minor"));
 		const flash = () => {
-			for (const row of minor) {
-				row.classList.add("fresh");
-				row.addEventListener(
+			for (const line of minor) {
+				line.classList.add("fresh");
+				line.addEventListener(
 					"animationend",
-					() => row.classList.remove("fresh"),
+					() => line.classList.remove("fresh"),
 					{ once: true }
 				);
 			}
 		};
-		all?.addEventListener("change", flash);
+		showAll?.addEventListener("change", flash);
 
 		return () => {
 			chart.removeEventListener("pointerover", onOver);
 			chart.removeEventListener("pointerleave", rest);
 			chart.removeEventListener("focusin", onFocus);
 			closeAll.removeEventListener("click", onCloseAll);
-			all?.removeEventListener("change", flash);
+			showAll?.removeEventListener("change", flash);
 			removeEventListener("hashchange", openFromAddress);
+			removeEventListener("hashchange", keepEntry);
 			for (const { details, listener } of toggles) {
 				details.removeEventListener("toggle", listener);
 			}

@@ -4,11 +4,13 @@ import { Period, projects, work } from "../content/entries";
 import {
 	axisMonths,
 	axisYears,
+	datePlace,
 	endOf,
+	labelPlace,
 	monthOf,
 	newest,
+	packed,
 	place,
-	sideOf,
 } from "./timeline";
 
 /** December 2026, the eighth year of the axis, so the axis covers 96 months. */
@@ -139,37 +141,100 @@ describe("a contribution of a couple of days", () => {
 	});
 });
 
-describe("the written period", () => {
-	it("goes after a bar that leaves room on its right", () => {
-		const short = place(entry(["2019-05", "2019-06"]), MONTHS);
-		expect(sideOf(short, "May to Jun 2019", MONTHS)).toBe("after");
+describe("the name on its bar", () => {
+	it("goes on a bar long enough for the name and the few words after it", () => {
+		const long = place(entry(["2019-01", null]), MONTHS);
+		expect(labelPlace(long, "Linux setup", "Neovim and NixOS", MONTHS, true))
+			.toBe("in");
+	});
+
+	it("takes the name alone when the bar fits that and no more", () => {
+		const job = place(entry(["2021-03", "2023-03"]), MONTHS);
+		const where = labelPlace(job, "MADO XR", "Lead software engineer", MONTHS, true);
+		expect(where).toBe("in-name");
+	});
+
+	it("goes to the margin when the bar is too short for the name", () => {
+		const brief = place(entry(["2019-05", "2019-06"]), MONTHS);
+		expect(labelPlace(brief, "FDF", "Height maps drawn in 3D", MONTHS, true))
+			.toBe("after");
 	});
 
 	it("goes before a bar that only leaves room on its left", () => {
+		// Still going on, so nothing can sit to its right.
 		const ongoing = place(entry(["2023-03", null]), MONTHS);
-		expect(sideOf(ongoing, "Mar 2023 to now", MONTHS)).toBe("before");
+		expect(labelPlace(ongoing, "x".repeat(45), "", MONTHS, true)).toBe("before");
 	});
 
-	it("goes above a bar that leaves no room on either side", () => {
+	it("starts where a run across the whole axis starts, with no margin left", () => {
 		const whole = place(entry(["2019-01", null]), MONTHS);
-		expect(sideOf(whole, "From 2019", MONTHS)).toBe("above");
+		expect(labelPlace(whole, "By hand", "", MONTHS, false)).toBe("at");
 	});
 
-	it("ends with the axis when it is too long to start at the bar", () => {
-		const nearly = place(entry(["2020-09", null]), MONTHS);
-		const long = "Depuis septembre 2020, par intermittence et toujours en ligne";
-		expect(sideOf(nearly, "Sep 2020 to now", MONTHS)).toBe("above");
-		expect(sideOf(nearly, long, MONTHS)).toBe("above end");
+	it("never sits on an entry picked up again, because of the gaps", () => {
+		const broken = place(
+			entry(["2019-01", "2019-06"], ["2026-01", null]),
+			MONTHS
+		);
+		expect(["after", "before", "at"]).toContain(
+			labelPlace(broken, "Split keyboard", "", MONTHS, false)
+		);
 	});
 
-	it("never leaves the axis, whatever the entry and the language", () => {
-		const months = MONTHS;
+	it("lands somewhere for every entry, in either language", () => {
 		for (const e of [...work, ...projects]) {
-			const placed = place(e, months);
-			for (const when of ["x".repeat(4), "x".repeat(80)]) {
-				const side = sideOf(placed, when, months);
-				expect(["after", "before", "above", "above end"]).toContain(side);
+			const placed = place(e, MONTHS);
+			for (const name of ["x".repeat(3), "x".repeat(60)]) {
+				expect(["in", "in-name", "after", "before", "at"]).toContain(
+					labelPlace(placed, name, "y".repeat(20), MONTHS, placed.bars.length === 1)
+				);
 			}
 		}
+	});
+});
+
+describe("the written period", () => {
+	it("takes the side the name left free", () => {
+		const late = place(entry(["2024-10", "2024-11"]), MONTHS);
+		expect(datePlace(late, "Oct to Nov 2024", "after", MONTHS)).toBe("before");
+		expect(datePlace(late, "Oct to Nov 2024", "before", MONTHS)).toBe("after");
+	});
+
+	it("is left off the line when neither side has room", () => {
+		const whole = place(entry(["2019-01", null]), MONTHS);
+		expect(datePlace(whole, "From 2019", "none", MONTHS)).toBe("none");
+	});
+});
+
+describe("a lane", () => {
+	it("keeps entries that do not touch on one line", () => {
+		expect(packed([
+			{ left: 0, right: 100 },
+			{ left: 140, right: 240 },
+			{ left: 280, right: 380 },
+		])).toEqual([0, 0, 0]);
+	});
+
+	it("steps an entry down only when it would collide", () => {
+		expect(packed([
+			{ left: 0, right: 200 },
+			{ left: 100, right: 300 },
+			{ left: 320, right: 400 },
+		])).toEqual([0, 1, 1]);
+	});
+
+	it("never hands a line back, so the lane reads in the written order", () => {
+		const rows = packed([
+			{ left: 0, right: 200 },
+			{ left: 100, right: 300 },
+			{ left: 320, right: 400 },
+			{ left: 90, right: 180 },
+		]);
+		expect(rows).toEqual([...rows].sort((a, b) => a - b));
+	});
+
+	it("gives four ways of writing code at once four lines", () => {
+		const ways = [0, 1, 2, 3].map((i) => ({ left: i * 10, right: 700 }));
+		expect(Math.max(...packed(ways)) + 1).toBe(4);
 	});
 });

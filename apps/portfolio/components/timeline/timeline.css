@@ -1,57 +1,46 @@
 /*
- * The look of the front page, from `mockup/src/style.css`. The mockup's own
- * controls and its `data-theme` switch are left out: the page follows the
- * light or dark setting of the system.
+ * The front page: one wall chart, read at a glance.
+ *
+ * The page is light because of where it is read — a screener's phone or laptop,
+ * in daylight, for under a minute. Entries are drawn as bars on one shared year
+ * axis, and each bar carries its own name: a long bar holds the name and the
+ * few words after it, a shorter one holds the name alone, and a bar too short
+ * for either hands its label to the margin. Which of the three happens is
+ * decided when the page is built, in `lib/timeline.ts`, so nothing is measured
+ * in the browser.
+ *
+ * Below 900px there is no room to write a name on a bar, so the line goes back
+ * to text with its bar underneath. The order, the words and the behaviour are
+ * the same in both.
  */
 
 :root {
 	color-scheme: light;
-	--bg: #ffffff;
-	--ink: #26262d;
-	--muted: #5b5d67;
-	--line: #e4e5ea;
-	--edge: #c3c5cd;
-	--soft: #f3f4f6;
-	--link: #17715b;
-	--focus: #17715b;
-	--cover: #373741;
-	--cover-ink: #ffffff;
-	--cover-soft: #d5d6dd;
-	--cover-job: #8fd6c0;
-	--band: rgb(76 164 141 / 0.15);
-	--job-bar: #474754;
-	--code-bar: #8a8c98;
-	--games: #12967c;
-	--tools: #e0672b;
-	--web: #2f6fd0;
-	--embedded: #c23a5e;
-	--linux: #8a5bd6;
-	--systems: #b98500;
-	--head: var(--font-head), "Century Gothic", "Trebuchet MS", sans-serif;
-	--text: var(--font-text), "Carlito", "Helvetica Neue", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-	:root {
-		color-scheme: dark;
-		--bg: #1f1f24;
-		--ink: #ececf0;
-		--muted: #a9abb6;
-		--line: #33343c;
-		--edge: #5a5c68;
-		--soft: #2a2a31;
-		--link: #7ccdb5;
-		--focus: #7ccdb5;
-		--cover: #2d2d35;
-		--band: rgb(124 205 181 / 0.13);
-		--job-bar: #c9cad3;
-		--code-bar: #858793;
-		--games: #2fb396;
-		--tools: #e8793f;
-		--web: #4f8fe8;
-		--embedded: #e0587f;
-		--linux: #9b7be8;
-		--systems: #c0901a;
-	}
+	--bg: #f6f5f2;
+	--ink: #14161b;
+	--muted: #5b6069;
+	--faint: #6b7078;
+	--line: #e2e0da;
+	--edge: #c6c3ba;
+	--soft: #edebe5;
+	--link: #1f5699;
+	--focus: #1f5699;
+	--band: rgb(31 86 153 / 0.08);
+	--code-bar: #6f737a;
+	--games: #1f6f56;
+	--systems: #5b45a0;
+	--tools: #a35418;
+	--web: #1f5699;
+	--embedded: #94306a;
+	/*
+	 * Mustard rather than the olive green it was: olive and the games green sit
+	 * on the same hue, and red-green colour blindness collapses them into one
+	 * ink — which matters, because two of the six areas were then the same bar.
+	 */
+	--linux: #6d5a0c;
+	--on-area: #ffffff;
+	--text: var(--font-text), "Helvetica Neue", Arial, sans-serif;
+	--head: var(--font-text), "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
@@ -68,6 +57,12 @@ body {
 	background: var(--bg);
 	color: var(--ink);
 	font: 400 1rem/1.5 var(--text);
+	font-variant-numeric: tabular-nums;
+	accent-color: var(--link);
+}
+::selection {
+	background: var(--ink);
+	color: var(--bg);
 }
 a {
 	color: var(--link);
@@ -80,12 +75,16 @@ a:hover {
 :focus-visible {
 	outline: 2px solid var(--focus);
 	outline-offset: 2px;
-	border-radius: 4px;
+	border-radius: 3px;
+}
+h2,
+h3 {
+	margin: 0;
 }
 .wrap {
-	max-width: 1184px;
+	max-width: 1560px;
 	margin-inline: auto;
-	padding-inline: 32px;
+	padding-inline: 36px;
 }
 .sr {
 	position: absolute;
@@ -98,106 +97,166 @@ a:hover {
 	white-space: nowrap;
 	border: 0;
 }
+/* Out of the way until it is tabbed to, which is the only time it is wanted. */
+.skip {
+	position: absolute;
+	left: 36px;
+	top: 0;
+	translate: 0 -110%;
+	z-index: 10;
+	padding: 10px 14px;
+	border-radius: 0 0 3px 3px;
+	background: var(--link);
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: translate 0.12s ease-out;
+}
+.skip:focus-visible {
+	translate: 0 0;
+}
 
-/* Introduction */
-.cover {
-	background: var(--cover);
-	color: var(--cover-ink);
+/* The top of the page */
+.mast {
+	padding-block: 0 10px;
 }
 .nav {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: flex-end;
-	gap: 0 28px;
-	padding-top: 20px;
+	align-items: center;
+	gap: 0 22px;
+	min-height: 46px;
+	border-bottom: 1px solid var(--line);
+	font-size: 0.8125rem;
+}
+.jump {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 22px;
 }
 .nav a {
-	padding-block: 6px;
-	color: var(--cover-soft);
+	padding-block: 8px;
+	color: var(--muted);
 	text-decoration: none;
 }
 .nav a:hover {
-	color: var(--cover-ink);
+	color: var(--ink);
 	text-decoration: underline;
 }
 .nav .lang {
-	color: var(--cover-ink);
+	margin-left: auto;
+	color: var(--ink);
 }
-.nav .short {
-	display: none;
+.nav .mail {
+	padding: 6px 13px;
+	border-radius: 3px;
+	background: var(--link);
+	color: #fff;
+	font-weight: 600;
 }
-.cover a:focus-visible {
-	outline-color: var(--cover-job);
+.nav .mail:hover {
+	background: var(--ink);
+	text-decoration: none;
 }
-.intro-row {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: 24px 64px;
-	align-items: end;
-	padding-block: 28px 44px;
+/*
+ * The name is as large as the screen can give it, and the screen's height has
+ * the last word: the wall wants about a thousand pixels under the head, so on a
+ * laptop a name sized off the width alone pushes two lanes under the fold.
+ */
+.mast h1 {
+	position: relative;
+	margin: 14px 0 0;
+	font: 900 clamp(2.5rem, min(13.1vw, 13.5vh), 12rem) / 0.78 var(--head);
+	letter-spacing: -0.056em;
+	text-transform: uppercase;
+	text-wrap: balance;
 }
-h1 {
+/* The rule sits behind the letters, so it shows only between them. */
+.mast h1 .rule {
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	right: 0;
+	top: 54%;
+	height: 1px;
+	background: var(--edge);
+}
+/*
+ * The three facts under the name read as one line, left to right. Pushed to the
+ * far edge instead, the count sat across a few hundred pixels of nothing.
+ */
+.mast .meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px 34px;
+	padding-top: 12px;
+}
+.mast .role,
+.mast .intro,
+.mast .howlong {
 	margin: 0;
-	font: 700 clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem) / 1 var(--head);
-	letter-spacing: -0.03em;
 }
-.job {
-	margin: 4px 0 0;
-	font: 500 1.5rem/1.3 var(--head);
-	color: var(--cover-job);
+.mast .role {
+	font-size: 0.875rem;
+	color: var(--muted);
+	padding-top: 2px;
+	white-space: nowrap;
 }
-.intro {
-	margin: 20px 0 0;
-	max-width: 34em;
-	font-size: 1.1875rem;
-	line-height: 1.55;
-	color: var(--cover-soft);
+/* 68ch measured about 90 characters: `ch` here is the width of a zero. */
+.mast .intro {
+	max-width: 52ch;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--muted);
+	text-wrap: pretty;
 }
-.contact {
-	margin: 0;
-	padding: 0;
-	list-style: none;
+.mast .howlong {
+	display: flex;
+	flex: none;
+	align-items: baseline;
+	gap: 10px;
+	margin-left: auto;
 }
-.contact a {
-	display: inline-block;
-	padding-block: 6px;
-	color: var(--cover-ink);
-	text-decoration-color: rgb(255 255 255 / 0.45);
+.mast .howlong b {
+	font: 900 clamp(2rem, 4.2vw, 3.4rem) / 0.78 var(--head);
+	letter-spacing: -0.05em;
+}
+.mast .howlong span {
+	width: 6.5em;
+	flex: none;
+	font-size: 0.75rem;
+	line-height: 1.3;
+	color: var(--muted);
 }
 
-/* Timeline: heading and area filter */
+/* The wall */
 .tl {
 	container: tl / inline-size;
-	padding-block: 40px 96px;
-}
-h2 {
-	margin: 0;
-	font: 700 2rem/1.15 var(--head);
-	letter-spacing: -0.02em;
-}
-.hint {
-	margin: 4px 0 0;
-	color: var(--muted);
+	padding-block: 14px 0;
 }
 .filter {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	margin: 20px 0 0;
-	padding: 0;
+	gap: 6px;
+	margin: 0;
+	padding: 0 0 10px;
 	border: 0;
 	min-width: 0;
 }
 .filter label {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	min-height: 36px;
-	padding: 4px 12px;
+	gap: 7px;
+	min-height: 32px;
+	padding: 3px 11px;
 	border: 1px solid var(--edge);
-	border-radius: 6px;
+	border-radius: 3px;
 	cursor: pointer;
-	font-size: 0.9375rem;
+	font-size: 0.75rem;
+	white-space: nowrap;
 }
 .filter label:hover {
 	border-color: var(--ink);
@@ -212,96 +271,169 @@ h2 {
 	outline-offset: 2px;
 }
 .filter .n {
-	color: var(--muted);
+	color: var(--faint);
+	margin-left: 4px;
 }
 .filter input:checked + label .n {
 	color: inherit;
-	opacity: 0.8;
+	opacity: 0.75;
 }
 .sw {
 	flex: none;
-	width: 10px;
-	height: 10px;
+	width: 9px;
+	height: 9px;
 	border-radius: 2px;
 	background: var(--c);
 }
 
-/* The chart */
+/* What a line does, and what the marks on a bar mean. */
+.tlhint {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 22px;
+	margin: 0;
+	padding-bottom: 9px;
+	font-size: 0.75rem;
+	color: var(--muted);
+}
+.key {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 18px;
+}
+.key > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	white-space: nowrap;
+}
+.k {
+	flex: none;
+	width: 22px;
+	height: 9px;
+	border-radius: 2px;
+	background: var(--faint);
+}
+/* Named apart from the marks themselves: `.ship` on the wall is a placed bar. */
+.k.hatch {
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--faint) 0 2px,
+		color-mix(in srgb, var(--faint) 30%, #fff) 2px 5px
+	);
+}
+.k.ring {
+	width: 11px;
+	height: 11px;
+	border: 2px solid var(--faint);
+	border-radius: 50%;
+	background: var(--bg);
+}
+.k.fade {
+	mask-image: linear-gradient(to right, #000 45%, transparent);
+}
+
 .chart {
-	--pad: 8px;
-	--left: var(--pad);
+	--pad: 0px;
+	--c1: 0px;
+	--left: 0px;
 	position: relative;
-	margin-top: 20px;
 }
 .axis {
 	position: sticky;
 	top: 0;
-	z-index: 3;
-	height: 36px;
+	z-index: 4;
+	display: flex;
+	align-items: flex-end;
+	height: 30px;
 	background: var(--bg);
-	border-bottom: 1px solid var(--edge);
+	border-bottom: 1px solid var(--ink);
+}
+.axlab,
+.closeall {
+	font-size: 0.6875rem;
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+	color: var(--faint);
+	padding-bottom: 4px;
+}
+/* The same width as the column of lane names, so the years sit over the bars. */
+.axlab {
+	flex: none;
+	width: var(--left);
+	white-space: nowrap;
+	overflow: hidden;
+}
+/* Shown once more than one line is open, which the script decides. */
+.closeall {
+	display: none;
+	font: inherit;
+	font-size: 0.6875rem;
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+	color: var(--link);
+	background: none;
+	border: 0;
+	cursor: pointer;
+	margin-left: 14px;
+}
+.closeall.on {
+	display: block;
 }
 .years {
-	position: absolute;
-	inset: 0 var(--pad) 0 var(--left);
+	position: relative;
+	flex: 1 1 auto;
+	align-self: stretch;
 }
 .years span {
 	position: absolute;
 	left: calc(var(--m) / var(--months) * 100%);
-	bottom: 0;
-	height: 100%;
-	display: flex;
-	align-items: center;
+	bottom: 4px;
 	padding-left: 5px;
-	font-size: 0.875rem;
+	font-size: 0.6875rem;
+	font-weight: 600;
 	color: var(--muted);
-	font-variant-numeric: tabular-nums;
-}
-.closeall {
-	position: absolute;
-	left: 0;
-	top: 2px;
-	height: 32px;
-	padding: 0 10px;
-	display: none;
-	font: inherit;
-	font-size: 0.9375rem;
-	color: var(--link);
-	background: none;
-	border: 0;
-	border-radius: 6px;
-	text-decoration: underline;
-	text-underline-offset: 0.18em;
-	cursor: pointer;
 }
 .guides,
 .band {
 	display: none;
 }
-.group {
-	position: relative;
-	z-index: 1;
-	padding-top: 24px;
+
+.lanes,
+.rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.lane,
+.row {
+	border-bottom: 1px solid var(--line);
+}
+.lane > .nm,
+.grouphead .nm {
+	font: 700 0.6875rem/1.3 var(--head);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink);
+}
+.lane > .nm span {
+	display: block;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--faint);
+	font-size: 0.75rem;
+	margin-top: 2px;
 }
 .grouphead {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 4px 20px;
-	min-height: 36px;
-	padding-inline: var(--pad);
+	gap: 6px 16px;
+	padding-block: 12px 8px;
 }
-h3 {
-	margin: 0;
-	font: 600 1.25rem/1.2 var(--head);
-	letter-spacing: -0.01em;
-}
-.rows {
-	margin: 4px 0 0;
-	padding: 0;
-	list-style: none;
-}
-
 .pick {
 	display: inline-flex;
 	margin: 0;
@@ -312,17 +444,17 @@ h3 {
 .pick label {
 	display: inline-flex;
 	align-items: center;
-	min-height: 32px;
-	padding: 2px 12px;
+	min-height: 28px;
+	padding: 2px 11px;
 	border: 1px solid var(--edge);
 	cursor: pointer;
-	font-size: 0.9375rem;
+	font-size: 0.75rem;
 }
 .pick label:first-of-type {
-	border-radius: 6px 0 0 6px;
+	border-radius: 3px 0 0 3px;
 }
 .pick label:last-of-type {
-	border-radius: 0 6px 6px 0;
+	border-radius: 0 3px 3px 0;
 	border-left: 0;
 }
 .pick input:checked + label {
@@ -338,102 +470,116 @@ h3 {
 .count {
 	display: none;
 	color: var(--muted);
-	font-size: 0.9375rem;
+	font-size: 0.75rem;
 }
 
-/* One entry, narrow layout: name, areas and dates, then the bar */
+/* One entry. Narrow layout: the words, then the bar underneath. */
 summary {
 	display: block;
 	cursor: pointer;
 	list-style: none;
-	border-radius: 8px;
+	border-radius: 4px;
 }
 summary::-webkit-details-marker {
 	display: none;
 }
 summary:hover {
-	background: color-mix(in srgb, var(--ink) 5%, transparent);
+	background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
-.line {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 20px;
-	column-gap: 8px;
-	padding: 10px var(--pad) 12px;
+.lane > .nm {
+	padding: 12px 0 2px;
 }
-.chev {
-	grid-column: 2;
-	grid-row: 1;
-	width: 20px;
-	height: 22px;
-	color: var(--muted);
-	transition: transform 0.16s;
-}
-details[open] .chev {
-	transform: rotate(90deg);
-}
-.name {
-	grid-column: 1;
-	grid-row: 1;
-	font-weight: 700;
-	line-height: 1.35;
-}
-.role {
-	display: block;
-	font-weight: 400;
-	font-size: 0.9375rem;
-}
-.meta {
-	grid-column: 1 / -1;
+/* Narrow: the words come first and the bar sits under them. */
+.tr {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0 14px;
+	flex-direction: column;
+	padding: 9px 0 11px;
+}
+.lab {
+	order: 1;
+	display: block;
+	line-height: 1.3;
+}
+/*
+ * The one mark that says a line opens. A dotted underline costs no width, so
+ * the label placement decided when the page was built still holds, and it reads
+ * the same on a coloured bar as it does on the page.
+ */
+.lab b {
+	font-weight: 700;
 	font-size: 0.9375rem;
+	text-decoration: underline dotted;
+	text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+summary:hover .lab b,
+summary:focus-visible .lab b,
+details[open] > summary .lab b {
+	text-decoration-style: solid;
+}
+.lab em {
+	font-style: normal;
+	font-weight: 400;
+	font-size: 0.8125rem;
 	color: var(--muted);
+	margin-left: 7px;
 }
-.areas {
-	display: inline-flex;
-	align-items: center;
-	gap: 7px;
+.tr .role {
+	order: 2;
+	display: block;
+	font-style: normal;
+	font-size: 0.8125rem;
+	color: var(--muted);
+	line-height: 1.3;
 }
-.track {
-	grid-column: 1 / -1;
+.dt {
+	order: 3;
+	display: block;
+	font-size: 0.75rem;
+	color: var(--muted);
+	margin-top: 1px;
+}
+.rail {
+	order: 4;
 	position: relative;
 	display: block;
 	height: 10px;
-	margin-top: 8px;
-	border-radius: 3px;
-	background: linear-gradient(to right, var(--bg) 0 2px, transparent 2px) 0 0 /
+	margin-top: 7px;
+	border-radius: 2px;
+	background: linear-gradient(to right, var(--bg) 0 1px, transparent 1px) 0 0 /
 			calc(100% * 12 / var(--months)) 100%,
 		var(--soft);
 }
-details[open] .track {
-	background: linear-gradient(to right, var(--soft) 0 2px, transparent 2px) 0 0 /
-			calc(100% * 12 / var(--months)) 100%,
-		var(--line);
-}
 .bar,
-.link {
+.link,
+.ship {
 	--min: 10px;
 	position: absolute;
 	top: 50%;
 	translate: 0 -50%;
-	left: min(
-		calc(var(--a) / var(--months) * 100%),
-		calc(100% - var(--min))
-	);
+	left: min(calc(var(--a) / var(--months) * 100%), calc(100% - var(--min)));
 	width: max(var(--min), calc((var(--b) - var(--a)) / var(--months) * 100%));
 	height: 10px;
-	border-radius: 5px;
+	border-radius: 2px;
 	background: var(--c);
 }
 .link {
 	height: 2px;
 	border-radius: 0;
-	opacity: 0.55;
+	opacity: 0.5;
 }
-.bar.now {
-	border-start-end-radius: 0;
-	border-end-end-radius: 0;
+/*
+ * The internship is the same bar, hatched rather than solid. The change of
+ * texture is the boundary; nothing is drawn to mark it.
+ */
+.ship {
+	border-radius: 2px 0 0 2px;
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--c) 0 2px,
+		color-mix(in srgb, var(--c) 30%, #fff) 2px 5px
+	);
 }
 .bar.vague {
 	opacity: 0.45;
@@ -445,196 +591,151 @@ details[open] .track {
 		transparent
 	);
 }
+/* A ring rather than a bar: a change merged into someone else's work. Round at
+ * every width, because the same fact should not be two shapes. */
 .bar.oss {
+	--min: 11px;
+	width: 11px;
+	height: 11px;
 	background: var(--bg);
-	border: 3px solid var(--c);
+	border: 2px solid var(--c);
+	border-radius: 50%;
+}
+/*
+ * Something kept rather than built, drawn as the thin rules of the lane below
+ * are: a bar is as long as a thing has lasted, and lasting is not weight.
+ */
+.row.quiet .bar,
+.row.quiet .ship {
+	height: 5px;
+	border-radius: 3px;
+}
+.row.quiet .lab b {
+	font-weight: 400;
+}
+.row.minor .bar,
+.row.minor .link {
+	opacity: 0.85;
 }
 
-details[open] {
+details[open] > summary {
 	background: var(--soft);
-	border-radius: 8px;
-}
-.row:has(> details[open]) {
-	padding-block: 4px;
 }
 .panel {
-	padding: 4px var(--pad) 20px;
-	scroll-margin-top: 120px;
+	padding: 2px 0 20px;
+	scroll-margin-top: 90px;
 }
 .words > * {
 	margin: 0;
-	max-width: 62ch;
+	max-width: 52ch;
+	text-wrap: pretty;
 }
 .words > * + * {
-	margin-top: 10px;
+	margin-top: 9px;
 }
 .facts {
 	color: var(--muted);
+	font-size: 0.875rem;
 }
 .links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 24px;
+	gap: 0 22px;
 }
 .links a {
 	display: inline-block;
-	padding-block: 8px;
+	padding-block: 7px;
+	font-size: 0.875rem;
 }
 code {
 	font: 0.9375em/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
+.tocome {
+	margin: 10px 0 0;
+	padding: 18px;
+	max-width: 420px;
+	border: 1px dashed var(--edge);
+	border-radius: 4px;
+	color: var(--faint);
+	font-size: 0.8125rem;
+	text-align: center;
+}
+
+/* The picture of a project, and the model it was made from */
+.viewer {
+	margin: 12px 0 0;
+	max-width: 440px;
+}
+.stage {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: var(--soft);
+}
 .shot {
 	display: block;
 	width: 100%;
-	max-width: 420px;
 	height: auto;
-	margin-top: 14px;
-	border-radius: 6px;
-	border: 1px solid var(--line);
 }
+.stage .gl {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	background: var(--soft);
+}
+.stage[data-state="loading"] .shot {
+	opacity: 0.45;
+}
+.viewer figcaption {
+	margin-top: 7px;
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+.go3d {
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--link);
+	background: none;
+	border: 0;
+	padding: 7px 0;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+.go3d[disabled] {
+	color: var(--faint);
+	cursor: default;
+	text-decoration: none;
+}
+.warn {
+	color: var(--muted);
+}
+
 .more {
 	display: none;
 	align-items: center;
 	width: fit-content;
-	margin: 8px 0 0 var(--pad);
-	min-height: 40px;
-	padding: 4px 14px;
+	margin: 10px 0 14px;
+	min-height: 36px;
+	padding: 4px 13px;
 	font: inherit;
-	font-size: 0.9375rem;
+	font-size: 0.8125rem;
 	color: var(--ink);
 	background: none;
 	border: 1px solid var(--edge);
-	border-radius: 6px;
+	border-radius: 3px;
 	cursor: pointer;
 }
 .more:hover {
 	border-color: var(--ink);
 }
-/* Only the choice that is not already made, and only when no area is chosen. */
 .tl:has(#area-all:checked):has(#show-main:checked) .more[for="show-all"],
 .tl:has(#area-all:checked):has(#show-all:checked) .more[for="show-main"] {
 	display: inline-flex;
-}
-
-/* Below the timeline: highlights, open source, contact */
-.part {
-	padding-bottom: 96px;
-	scroll-margin-top: 24px;
-}
-.hls {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 56px 40px;
-	margin: 24px 0 0;
-	padding: 0;
-	list-style: none;
-}
-.hl .shot {
-	max-width: none;
-	margin: 0;
-}
-.hl > div {
-	padding-top: 20px;
-}
-.hl h3 {
-	font-size: 1.625rem;
-}
-.hl p {
-	margin: 0;
-}
-.hl .meta {
-	margin-top: 4px;
-}
-.hl .what {
-	margin-top: 12px;
-	max-width: 56ch;
-}
-.hl .links {
-	margin-top: 8px;
-}
-.hl:first-child {
-	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-	gap: 40px;
-	align-items: center;
-}
-.hl:first-child > div {
-	padding-top: 0;
-}
-.nums {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: 4px 12px;
-	margin: 16px 0 0;
-	padding: 0;
-	list-style: none;
-}
-.nums li {
-	display: grid;
-	grid-template-columns: subgrid;
-	grid-column: 1 / -1;
-	align-items: baseline;
-}
-.nums b {
-	font-size: 1.25rem;
-	font-variant-numeric: tabular-nums;
-}
-.ossl {
-	margin: 20px 0 0;
-	padding: 0;
-	list-style: none;
-	border-top: 1px solid var(--edge);
-}
-.ossl li {
-	display: grid;
-	grid-template-columns: 276px minmax(0, 1fr) 196px;
-	gap: 4px 40px;
-	padding-block: 18px;
-	border-bottom: 1px solid var(--line);
-}
-.ossl p {
-	margin: 0;
-}
-.ossl .name,
-.proof span {
-	display: block;
-}
-.proof span {
-	color: var(--muted);
-	font-size: 0.9375rem;
-}
-.end .wrap {
-	padding-block: 64px 72px;
-}
-.end p {
-	margin: 8px 0 0;
-	color: var(--cover-soft);
-}
-.end .mail {
-	margin-top: 20px;
-	font: 600 clamp(1.5rem, 0.9rem + 3vw, 2.75rem) / 1.2 var(--head);
-	letter-spacing: -0.02em;
-}
-.end .mail a {
-	color: var(--cover-ink);
-	text-decoration-thickness: 2px;
-	text-decoration-color: var(--cover-job);
-}
-.end .contact {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 32px;
-	margin-top: 20px;
-}
-@media (max-width: 900px) {
-	.hl:first-child {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 20px;
-	}
-	.ossl li {
-		grid-template-columns: minmax(0, 1fr);
-	}
 }
 
 /* Main projects or all of them */
@@ -647,12 +748,6 @@ code {
 .tl:not(:has(#area-all:checked)) .count {
 	display: inline;
 }
-
-/*
- * How many projects the chosen area leaves. Every count is written into the
- * page and the chosen one is the only one shown, so the number is right
- * before any script has run.
- */
 .count span {
 	display: none;
 }
@@ -666,53 +761,247 @@ code {
 }
 
 /* One area at a time. The six areas are fixed, so these rules are too. */
-.tl:has(#area-games:checked) .row:not([data-areas~="games"]):not(.code .row),
-.tl:has(#area-games:checked) .group[data-empty~="games"],
-.tl:has(#area-systems:checked)
-	.row:not([data-areas~="systems"]):not(.code .row),
-.tl:has(#area-systems:checked) .group[data-empty~="systems"],
-.tl:has(#area-tools:checked) .row:not([data-areas~="tools"]):not(.code .row),
-.tl:has(#area-tools:checked) .group[data-empty~="tools"],
-.tl:has(#area-web:checked) .row:not([data-areas~="web"]):not(.code .row),
-.tl:has(#area-web:checked) .group[data-empty~="web"],
-.tl:has(#area-embedded:checked)
-	.row:not([data-areas~="embedded"]):not(.code .row),
-.tl:has(#area-embedded:checked) .group[data-empty~="embedded"],
-.tl:has(#area-linux:checked) .row:not([data-areas~="linux"]):not(.code .row),
-.tl:has(#area-linux:checked) .group[data-empty~="linux"] {
+.tl:has(#area-games:checked) :is(.row, .seg):not([data-areas~="games"]),
+.tl:has(#area-games:checked) [data-empty~="games"],
+.tl:has(#area-systems:checked) :is(.row, .seg):not([data-areas~="systems"]),
+.tl:has(#area-systems:checked) [data-empty~="systems"],
+.tl:has(#area-tools:checked) :is(.row, .seg):not([data-areas~="tools"]),
+.tl:has(#area-tools:checked) [data-empty~="tools"],
+.tl:has(#area-web:checked) :is(.row, .seg):not([data-areas~="web"]),
+.tl:has(#area-web:checked) [data-empty~="web"],
+.tl:has(#area-embedded:checked) :is(.row, .seg):not([data-areas~="embedded"]),
+.tl:has(#area-embedded:checked) [data-empty~="embedded"],
+.tl:has(#area-linux:checked) :is(.row, .seg):not([data-areas~="linux"]),
+.tl:has(#area-linux:checked) [data-empty~="linux"] {
 	display: none;
 }
 
-/* Wide layout: one line per entry, on a shared time axis */
-@container tl (min-width: 980px) {
+/*
+ * A lane is only as tall as the lines the chosen area needs. Without this it
+ * keeps the height of the rows it just hid, so choosing an area left the wall
+ * the same height with holes in it.
+ */
+.lane {
+	--rows: var(--rows-all, 1);
+}
+.tl:has(#area-games:checked) .lane {
+	--rows: var(--rows-games, 1);
+}
+.tl:has(#area-systems:checked) .lane {
+	--rows: var(--rows-systems, 1);
+}
+.tl:has(#area-tools:checked) .lane {
+	--rows: var(--rows-tools, 1);
+}
+.tl:has(#area-web:checked) .lane {
+	--rows: var(--rows-web, 1);
+}
+.tl:has(#area-embedded:checked) .lane {
+	--rows: var(--rows-embedded, 1);
+}
+.tl:has(#area-linux:checked) .lane {
+	--rows: var(--rows-linux, 1);
+}
+
+/* Below the wall */
+.part {
+	padding-block: 44px 0;
+	scroll-margin-top: 44px;
+}
+.part h2,
+.end h2 {
+	font: 700 0.6875rem/1.3 var(--head);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.hint {
+	margin: 5px 0 0;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+.hls {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 40px 36px;
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.hl {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: 13px;
+}
+.hl .viewer {
+	margin: 0;
+	max-width: none;
+}
+.hl h3 {
+	font-size: 1.25rem;
+	letter-spacing: -0.015em;
+}
+.hl h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+.hl h3 a:hover {
+	text-decoration: underline;
+}
+.hl .meta {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin: 4px 0 0;
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+.hl .meta span::before {
+	content: "·";
+	margin-right: 7px;
+}
+.hl .what {
+	margin: 0;
+	max-width: 48ch;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+/* The first one carries the strongest numbers, so it takes the whole width. */
+.hl:first-child {
+	grid-column: 1 / -1;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	grid-template-rows: auto auto;
+	align-content: center;
+	gap: 13px 36px;
+}
+.hl:first-child .viewer {
+	grid-column: 1;
+	grid-row: 1 / 3;
+	align-self: center;
+}
+.hl:first-child .hhead {
+	grid-column: 2;
+	grid-row: 1;
+	align-self: end;
+}
+.hl:first-child .hbody {
+	grid-column: 2;
+	grid-row: 2;
+}
+.hbody {
+	display: grid;
+	gap: 13px;
+	align-content: start;
+}
+.nums {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 3px 11px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.nums li {
+	display: grid;
+	grid-template-columns: subgrid;
+	grid-column: 1 / -1;
+	align-items: baseline;
+}
+.nums b {
+	font-size: 1.0625rem;
+	font-weight: 700;
+}
+.nums span {
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+.ossl {
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--ink);
+}
+.ossl li {
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr) 190px;
+	gap: 4px 36px;
+	padding-block: 15px;
+	border-bottom: 1px solid var(--line);
+	font-size: 0.875rem;
+}
+.ossl p {
+	margin: 0;
+}
+.ossl .name {
+	display: block;
+	font-weight: 700;
+	color: inherit;
+	text-decoration: none;
+}
+.ossl .name:hover {
+	text-decoration: underline;
+}
+.ossl .who span,
+.proof span {
+	display: block;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+.end {
+	margin-top: 54px;
+	padding-block: 36px 56px;
+	border-top: 1px solid var(--ink);
+}
+.end .mail {
+	margin: 14px 0 0;
+	font: 900 clamp(1.5rem, 5vw, 3rem) / 1.1 var(--head);
+	letter-spacing: -0.04em;
+}
+.end .mail a {
+	color: var(--ink);
+	text-decoration-thickness: 2px;
+	text-decoration-color: var(--edge);
+}
+.end .mail a:hover {
+	text-decoration-color: var(--link);
+}
+.end .contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 26px;
+	margin: 16px 0 0;
+	font-size: 0.875rem;
+}
+.end .contact a {
+	padding-block: 7px;
+}
+
+/*
+ * Wide layout: the axis owns the width and every name rides its own bar.
+ */
+@container tl (min-width: 900px) {
 	.chart {
-		--pad: 12px;
-		--c1: 276px;
-		--c2: 196px;
-		--gap: 16px;
-		--left: calc(var(--pad) + var(--c1) + var(--gap) + var(--c2) + var(--gap));
+		--c1: 150px;
+		--gap: 18px;
+		--left: calc(var(--c1) + var(--gap));
 	}
 	.axis {
-		height: 40px;
-	}
-	.closeall.on {
-		display: block;
-		top: 4px;
+		height: 34px;
 	}
 	.guides,
 	.band {
 		display: block;
 		position: absolute;
 		left: var(--left);
-		right: var(--pad);
-		top: 40px;
+		right: 0;
+		top: 34px;
 		bottom: 0;
 		pointer-events: none;
 	}
 	.guides {
 		background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 /
 			calc(100% * 12 / var(--months)) 100%;
-		border-right: 1px solid var(--edge);
 	}
 	.band[hidden] {
 		display: none;
@@ -725,190 +1014,483 @@ code {
 		width: max(12px, calc((var(--e) - var(--s)) / var(--months) * 100%));
 		background: var(--band);
 	}
-	.line {
-		grid-template-columns: var(--c1) var(--c2) minmax(0, 1fr);
+
+	/*
+	 * A lane: every entry takes the line the packing gave it, so entries that do
+	 * not touch share one and only the ones that would collide step down.
+	 */
+	.lane {
+		--lh: 28px;
+		display: grid;
+		grid-template-columns: var(--c1) minmax(0, 1fr);
 		column-gap: var(--gap);
-		align-items: center;
-		min-height: 50px;
-		padding: 5px var(--pad);
+		align-items: start;
+	}
+	.lane > .nm {
+		padding: 11px 0 0;
+	}
+	.lt {
 		position: relative;
+		padding-top: calc(var(--rows) * var(--lh) + 7px);
 	}
-	.code .line {
-		min-height: 36px;
-		padding-block: 4px;
-	}
-	.chev {
-		grid-area: auto;
+	.seg > summary {
 		position: absolute;
-		left: calc(var(--pad) - 5px);
-		top: 50%;
-		margin-top: -11px;
+		inset-inline: 0;
+		top: calc(var(--row) * var(--lh) + 5px);
+		height: var(--lh);
+		background: none;
+		pointer-events: none;
 	}
-	.name {
-		padding-left: 20px;
-		line-height: 1.3;
-	}
-	.meta {
-		display: contents;
-	}
-	.areas {
-		grid-column: 2;
-		grid-row: 1;
-		font-size: 0.9375rem;
-		color: var(--muted);
-		line-height: 1.3;
-	}
-	.when {
-		grid-column: 3;
-		grid-row: 1;
-		font-size: 0.875rem;
-		color: var(--ink);
-		white-space: nowrap;
-		z-index: 1;
-	}
-	.when.after {
-		justify-self: start;
-		margin-left: calc(
-			max(
-				var(--l) / var(--months) * 100% + 12px,
-				var(--e) / var(--months) * 100%
-			) + 9px
-		);
-	}
-	.when.before {
-		justify-self: end;
-		margin-right: calc(
-			max((1 - var(--s) / var(--months)) * 100%, 12px) + 9px
-		);
-	}
-	.when.above {
-		align-self: start;
-		justify-self: start;
-		margin-left: calc(var(--s) / var(--months) * 100%);
-	}
-	.when.above.end {
-		justify-self: end;
-		margin-left: 0;
-	}
-	.line:has(.above) .track {
-		align-self: end;
-	}
-	.code .when {
-		grid-column: 2;
-		margin: 0;
-		justify-self: start;
-		color: var(--muted);
-		font-size: 0.9375rem;
-	}
-	.track,
-	details[open] .track {
-		grid-column: 3;
-		grid-row: 1;
-		height: 16px;
-		margin: 0;
+	/*
+	 * No band across an open lane entry: the summary is the width of the lane,
+	 * so the band would claim the row rather than the one entry on it. The solid
+	 * underline on the name says which one is open.
+	 */
+	.seg[open] > summary {
 		background: none;
 	}
-	.bar {
-		--min: 12px;
-		height: 12px;
-		border-radius: 6px;
+	/*
+	 * Only the marks take the pointer, so neighbours stay reachable. The rail
+	 * itself must not: it is the full width of the lane, so giving it the
+	 * pointer hands every click on the row to whichever entry comes last.
+	 */
+	.seg > summary .rail > *,
+	.seg > summary .lab,
+	.seg > summary .role,
+	.seg > summary .dt {
+		pointer-events: auto;
 	}
-	.work .bar {
-		height: 16px;
-		border-radius: 4px;
+	/* A bar of twelve pixels is a small thing to hit, so each one reaches out. */
+	.seg > summary .rail > *::after {
+		content: "";
+		position: absolute;
+		inset: -8px -6px;
 	}
-	.work .bar.now {
-		border-start-end-radius: 0;
-		border-end-end-radius: 0;
+	.seg > summary:hover .rail .bar,
+	.seg > summary:hover .lab {
+		filter: brightness(1.12);
 	}
-	.code .bar {
-		height: 6px;
+	.seg > summary:focus-visible {
+		outline: none;
+	}
+	/*
+	 * The ring goes round the marks. Round the rail it was the width of the
+	 * lane, so three jobs sharing a line drew the same ring and focus said
+	 * nothing about which of them it was on.
+	 */
+	.seg > summary:focus-visible .bar {
+		outline: 2px solid var(--focus);
+		outline-offset: 3px;
 		border-radius: 3px;
 	}
+	/* Only when the name is not already inside the ringed bar. */
+	.seg > summary:focus-visible .lab:not(.in):not(.in-name) {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+		border-radius: 3px;
+	}
+
+	/* A line of one entry, which is how projects are drawn. */
+	.row > details > summary {
+		display: grid;
+		grid-template-columns: var(--c1) minmax(0, 1fr);
+		column-gap: var(--gap);
+	}
+	.nm {
+		min-width: 0;
+	}
+
+	.tr {
+		position: relative;
+		display: block;
+		height: 28px;
+		padding: 0;
+	}
+	/* Wide: the few words show only where the margin had room for them. */
+	.tr .role {
+		display: none;
+	}
+	.tr .role.out {
+		display: flex;
+	}
+	.rail {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		margin: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.bar,
+	.link,
+	.ship,
+	.lab,
+	.tr .role,
+	.dt {
+		top: 3px;
+		height: 22px;
+	}
+	/* The narrow layout centres the bars on a thin track; here they sit flat. */
+	.bar,
+	.link,
+	.ship {
+		translate: none;
+	}
+	.bar,
+	.ship {
+		--min: 12px;
+		border-radius: 3px;
+	}
+	.link {
+		height: 2px;
+		top: 13px;
+	}
+	.bar.oss {
+		top: 8px;
+	}
+	.row.quiet .bar,
+	.row.quiet .ship {
+		height: 6px;
+		top: 11px;
+	}
+	/*
+	 * The ways of writing code are the thinnest lines on the wall and carry no
+	 * area. They come last and stay quiet: AI is a dated fact here, not the
+	 * subject of the page.
+	 */
+	.lane.thin .bar {
+		height: 8px;
+		top: 10px;
+		border-radius: 4px;
+	}
+
+	/* Where the name goes, decided when the page was built */
+	.lab {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		max-width: 100%;
+		white-space: nowrap;
+		font-size: 0.8125rem;
+	}
+	.lab b {
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+	.lab em {
+		font-size: 0.75rem;
+		margin-left: 8px;
+	}
+	.lab.in,
+	.lab.in-name {
+		left: calc(var(--i) / var(--months) * 100%);
+		padding-inline: 9px;
+		color: var(--on-area);
+		gap: 0;
+	}
+	/*
+	 * Inside a bar the few words stay solid white and step back by size and
+	 * weight alone: fading them to 78% dropped them under 4.5:1 on every ink.
+	 */
+	.lab.in em,
+	.lab.in-name em {
+		color: var(--on-area);
+		font-weight: 400;
+		font-size: 0.6875rem;
+	}
+	.lab.after {
+		left: calc(
+			max(
+					var(--l) / var(--months) * 100% + 12px,
+					var(--e) / var(--months) * 100%
+				) + 9px
+		);
+	}
+	.lab.before {
+		right: calc(max((1 - var(--s) / var(--months)) * 100%, 12px) + 9px);
+		justify-content: flex-end;
+	}
+	/*
+	 * A run across the whole axis has no margin to put its name in, so the name
+	 * starts where the run does and the rule passes behind it.
+	 */
+	.lab.at {
+		left: calc(var(--s) / var(--months) * 100%);
+		padding-right: 9px;
+		background: var(--bg);
+	}
+	/* The few words move to the margin when only the name fits on the bar. */
+	.tr .role {
+		position: absolute;
+		align-items: center;
+		left: calc(
+			max(
+					var(--l) / var(--months) * 100% + 12px,
+					var(--e) / var(--months) * 100%
+				) + 9px
+		);
+		font-style: normal;
+		font-size: 0.75rem;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+	/* A job that is still going on has no right margin, so they go on its left. */
+	.tr .role.before {
+		left: auto;
+		right: calc(max((1 - var(--s) / var(--months)) * 100%, 12px) + 9px);
+		justify-content: flex-end;
+	}
+	.dt {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		margin: 0;
+		font-size: 0.6875rem;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+	.dt.after {
+		left: calc(
+			max(
+					var(--l) / var(--months) * 100% + 12px,
+					var(--e) / var(--months) * 100%
+				) + 9px
+		);
+	}
+	.dt.before {
+		right: calc(max((1 - var(--s) / var(--months)) * 100%, 12px) + 9px);
+	}
+	/* No room beside the name on a lane, so it is read out and not drawn. */
+	.dt.none {
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
 	.panel {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 400px;
-		gap: 40px;
-		padding: 4px 20px 24px calc(var(--pad) + 20px);
+		grid-template-columns: minmax(0, 1fr) 420px;
+		gap: 34px;
+		padding: 10px 0 24px calc(var(--left));
 	}
-	.shot {
-		margin-top: 4px;
+	.lane .panel {
+		padding-left: 0;
 	}
 	.more {
-		margin-left: calc(var(--pad) + 20px);
+		margin-left: var(--left);
+	}
+	.grouphead {
+		padding-left: 0;
 	}
 }
-@container tl (min-width: 620px) and (max-width: 979px) {
+
+@container tl (min-width: 620px) and (max-width: 899px) {
 	.panel {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 260px;
-		gap: 28px;
+		grid-template-columns: minmax(0, 1fr) 280px;
+		gap: 26px;
 	}
-	.panel:not(:has(.shot)) {
+	.panel:not(:has(.viewer)) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.shot {
-		margin-top: 4px;
+}
+
+@media (max-width: 899px) {
+	/* The lanes become plain lists again, because no bar can hold a name. */
+	.lane > .nm {
+		border-top: 1px solid var(--line);
+	}
+	.seg > summary {
+		padding-block: 2px;
 	}
 }
+
 @media (max-width: 640px) {
 	.wrap {
 		padding-inline: 16px;
 	}
-	.nav {
-		justify-content: space-between;
-		gap: 0 8px;
-		padding-top: 12px;
-		font-size: 0.9375rem;
+	/*
+	 * A screener meets this on a phone, so the wall has to start near the top:
+	 * the head is tightened and the areas run in one row that scrolls, rather
+	 * than three rows of chips pushing the evidence off the screen.
+	 */
+	.mast h1 {
+		margin-top: 10px;
 	}
-	.nav .short {
-		display: inline;
-	}
-	.nav a {
-		position: relative;
-	}
-	.nav .full {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	.intro-row {
+	.mast .meta {
 		grid-template-columns: minmax(0, 1fr);
-		padding-block: 24px 28px;
+		gap: 6px;
+		padding-top: 10px;
 	}
-	.part {
-		padding-bottom: 64px;
+	.mast .intro {
+		font-size: 0.8125rem;
+		line-height: 1.45;
+	}
+	.mast .howlong {
+		justify-self: start;
+		align-items: center;
+	}
+	.mast .howlong b {
+		font-size: 2rem;
+	}
+	.mast {
+		padding-bottom: 4px;
+	}
+	.tl {
+		padding-top: 10px;
+	}
+	/*
+	 * Six areas will not fit across a phone, and three rows of chips would push
+	 * the wall off the screen, so the row scrolls. The fade is the only thing
+	 * saying so: the scrollbar is hidden, and four of the six areas start out of
+	 * sight.
+	 */
+	.filter {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+		padding-bottom: 8px;
+		mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+	}
+	.filter::-webkit-scrollbar {
+		display: none;
+	}
+	.filter label {
+		flex: none;
+	}
+	.filter label:last-of-type {
+		margin-right: 34px;
+	}
+	/*
+	 * Five things will not sit across a phone, so the nav takes two lines. The
+	 * address goes on the first one, where it is the thing worth reaching, and
+	 * the three jumps go under it — rather than the other way round, which left
+	 * a blue button sitting alone on top of the name.
+	 */
+	.nav {
+		gap: 0 14px;
+		font-size: 0.75rem;
+	}
+	.nav .lang {
+		order: 1;
+		margin-left: 0;
+	}
+	.nav .mail {
+		order: 2;
+		margin-left: auto;
+	}
+	.jump {
+		order: 3;
+		flex-basis: 100%;
+		gap: 0 14px;
+	}
+	.mast .howlong {
+		margin-left: 0;
+	}
+	/*
+	 * The lines of a lane, tightened: the few words and the period share a line,
+	 * which gives back a quarter of the height of the wall on the screen that
+	 * has the least of it.
+	 */
+	.tr {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 7px;
+		padding: 7px 0 9px;
+	}
+	.lab,
+	.rail {
+		flex: 1 0 100%;
+	}
+	.tr .role + .dt::before {
+		content: "·";
+		margin-right: 7px;
+	}
+	.rail {
+		margin-top: 6px;
 	}
 	.hls {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 48px;
+		gap: 34px;
 	}
-	.end .wrap {
-		padding-block: 40px 48px;
+	.hl:first-child {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 13px;
 	}
-	.intro {
-		font-size: 1.0625rem;
+	.hl:first-child .viewer,
+	.hl:first-child .hhead,
+	.hl:first-child .hbody {
+		grid-column: 1;
+		grid-row: auto;
 	}
-	.contact {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 24px;
+	.ossl li {
+		grid-template-columns: minmax(0, 1fr);
 	}
-	.contact a {
-		padding-block: 10px;
-	}
-	.tl {
-		padding-block: 32px 64px;
-	}
-	.meta {
-		font-size: 0.875rem;
-	}
-	.tl:has(#area-all:checked) .also {
-		display: none;
+	.part {
+		padding-block: 32px 0;
 	}
 }
+
+/*
+ * A finger needs 44px. In the wide layout a line is 28px, which is right for a
+ * mouse and too small for a tablet, so the lines grow where the pointer is
+ * coarse and the layout is still the wide one.
+ */
+@media (pointer: coarse) and (min-width: 980px) {
+	.lane {
+		--lh: 44px;
+	}
+	.tr {
+		height: 44px;
+	}
+	.seg > summary {
+		top: calc(var(--row) * var(--lh) + 2px);
+	}
+	.bar,
+	.link,
+	.ship,
+	.lab,
+	.tr .role,
+	.dt {
+		top: 11px;
+	}
+	.link {
+		top: 21px;
+	}
+	.bar.oss {
+		top: 15px;
+	}
+}
+
+/*
+ * The wall needs about a thousand pixels of its own, and a laptop gives the
+ * whole page less than that. The head gives back what it can, because a name
+ * at 12rem is worth less than the two lanes it was pushing under the fold.
+ */
+@media (min-width: 900px) and (max-height: 1000px) {
+	.mast h1 {
+		margin-top: 6px;
+	}
+	.mast .meta {
+		padding-top: 10px;
+	}
+	.mast .howlong b {
+		font-size: clamp(2rem, 3vw, 2.6rem);
+	}
+	.mast {
+		padding-bottom: 4px;
+	}
+	.tl {
+		padding-top: 8px;
+	}
+}
+
 @media (pointer: coarse) {
 	.filter label,
 	.pick label,
@@ -916,24 +1498,44 @@ code {
 		min-height: 44px;
 	}
 	.links a,
-	.contact a {
-		padding-block: 10px;
-	}
-	.nav a {
-		padding-block: 11px;
-	}
-	.nums a,
-	.proof a,
-	.mail a {
+	.end .contact a,
+	.go3d {
 		padding-block: 13px;
 	}
+	/* 12px each side of a 20px line is 44px; the nav was two short of it. */
+	.nav a {
+		padding-block: 13px;
+	}
+	/*
+	 * The address is the one thing on this page that converts, and its own
+	 * padding was beating the rule above it on specificity, so it stayed at 30px
+	 * while everything round it grew.
+	 */
+	.nav .mail {
+		padding-block: 13px;
+	}
+	/* The proof of an open-source claim should not be a fifteen-pixel link. */
+	.ossl .name,
+	.proof a,
+	.hl h3 a {
+		display: inline-block;
+		padding-block: 12px;
+	}
+	.ossl .name {
+		display: block;
+	}
 	.nums {
-		row-gap: 20px;
+		row-gap: 14px;
 	}
 }
+
 @media (prefers-reduced-motion: no-preference) {
 	.band::before {
 		transition: left 0.18s ease-out, width 0.18s ease-out;
+	}
+	.bar,
+	.lab {
+		transition: filter 0.14s ease-out;
 	}
 	.row.fresh {
 		animation: fresh 1.6s ease-out;
@@ -947,14 +1549,11 @@ code {
 		}
 	}
 }
-@media (prefers-reduced-motion: reduce) {
-	.chev {
-		transition: none;
-	}
-}
+
 @media (forced-colors: active) {
 	.bar,
 	.link,
+	.ship,
 	.sw {
 		forced-color-adjust: none;
 	}
